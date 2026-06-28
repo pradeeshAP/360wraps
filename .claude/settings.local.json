@@ -6,7 +6,17 @@
       "Bash(git commit *)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/model-galleries.js)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/gallery-motion.js)",
-      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/contact-motion.js)"
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/contact-motion.js)",
+      "Bash(python3 -)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(lsof -iTCP -sTCP:LISTEN -P)",
+      "Bash(mkdir -p /Users/prad/Downloads/360_wraps_project_files/.claude && cat /Users/prad/Downloads/360_wraps_project_files/.claude/launch.json 2>/dev/null || echo \"no file\")",
+      "Bash(pkill -f \"http.server 8421\")",
+      "Bash(lsof -i:8421)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__Claude_in_Chrome__computer",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8421/images/founder/founder.jpeg)"
     ]
   }
 }

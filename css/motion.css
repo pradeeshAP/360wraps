@@ -621,6 +621,11 @@ html.motion-reduced .whatsapp {
     will-change: transform;
 }
 
+.heroOverlay h1 .word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 .heroOverlay h1 .char {
     display: inline-block;
     will-change: transform, filter, opacity;

@@ -22,7 +22,7 @@
 
         if (window.SplitType && h1) {
             try {
-                chars = new SplitType(h1, { types: "chars" }).chars;
+                chars = new SplitType(h1, { types: "words, chars" }).chars;
             } catch (err) {
                 chars = null;
             }

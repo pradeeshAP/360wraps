@@ -262,7 +262,7 @@ html.motion-enabled:not(.is-touch) .packageCard {
     z-index: 2;
 }
 
-.brandCard[data-tilt],
+.brandCard3D[data-tilt],
 .valueCard[data-tilt],
 .galleryCard[data-tilt] {
     transform-style: preserve-3d;
@@ -406,6 +406,151 @@ html.motion-enabled:not(.is-touch) .serviceCard3D {
 
 html.motion-reduced .whatsapp {
     animation: none;
+}
+
+/* ---------------------------------------------------------
+   Vehicle selection — modern 3D brand cards with hover reveal
+   --------------------------------------------------------- */
+.brandGrid {
+    perspective: 1800px;
+}
+
+.brandCard3D {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 28px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+html.motion-enabled:not(.is-touch) .brandCard3D {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.brandCard3D:hover {
+    border-color: rgba(255, 30, 30, 0.4);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 20, 20, 0.16);
+}
+
+.brandCard3D .brandCardOrbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 170px;
+    height: 170px;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbitSpin 18s linear infinite;
+    z-index: 0;
+}
+
+@keyframes orbitSpin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+html.motion-reduced .brandCardOrbit {
+    animation: none;
+}
+
+.brandCard3D .brandLogoWrap {
+    position: relative;
+    z-index: 2;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.07), transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.brandCard3D .brandLogoWrap img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.brandCard3D h3 {
+    position: relative;
+    z-index: 2;
+    letter-spacing: 2px;
+    font-size: 20px;
+}
+
+.brandCard3D .brandModelsOverlay {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 30px 24px;
+    background: linear-gradient(to top, rgba(10, 0, 0, 0.96), rgba(10, 0, 0, 0.8) 65%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-content: flex-end;
+}
+
+@media (hover: hover) {
+    .brandModelsOverlay {
+        transform: translateY(100%);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brandCard3D:hover .brandModelsOverlay {
+        transform: translateY(0);
+    }
+
+    .brandCard3D:hover .brandLogoWrap {
+        transform: translateY(-14px) scale(0.9);
+        opacity: 0.4;
+    }
+}
+
+@media (hover: none) {
+    .brandCard3D {
+        min-height: auto;
+        padding-bottom: 30px;
+    }
+
+    .brandModelsOverlay {
+        position: static;
+        background: none;
+        padding: 24px 0 0;
+    }
+}
+
+.brandModelsOverlay a {
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    color: #eee;
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: 0.3s;
+}
+
+.brandModelsOverlay a:hover {
+    background: red;
+    border-color: red;
+    color: white;
 }
 
 /* ---------------------------------------------------------

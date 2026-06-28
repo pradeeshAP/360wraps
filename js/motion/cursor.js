@@ -29,7 +29,7 @@
     }
     requestAnimationFrame(loop);
 
-    var hoverSelector = 'a, button, [data-magnetic], [data-tilt], .galleryCard, .packageCard, .brandCard, .valueCard, input, textarea, select, .panel';
+    var hoverSelector = 'a, button, [data-magnetic], [data-tilt], .galleryCard, .valueCard, input, textarea, select';
 
     document.addEventListener("mouseover", function (e) {
         if (e.target.closest && e.target.closest(hoverSelector)) ring.classList.add("is-hover");

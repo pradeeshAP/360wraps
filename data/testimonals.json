@@ -1,0 +1,28 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Arjun Kumar",
+      "role": "BMW M340i Owner",
+      "text": "Exceptional workmanship and attention to detail. The transformation exceeded my expectations.",
+      "rating": 5,
+      "image": "images/customers/customer1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Rahul S",
+      "role": "Yamaha R15 Owner",
+      "text": "Premium quality wrap installation with excellent finish.",
+      "rating": 5,
+      "image": "images/customers/customer2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Vishnu Raj",
+      "role": "Virtus GT Owner",
+      "text": "Very professional team with outstanding service.",
+      "rating": 5,
+      "image": "images/customers/customer3.jpg"
+    }
+  ]
+}

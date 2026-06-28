@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>360 Wraps Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                360 WRAPS
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="dashboard.html">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="gallery.html">
+                        Gallery
+                    </a>
+                </li>
+
+                <li>
+                    <a href="services.html">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="blogs.html">
+                        Blogs
+                    </a>
+                </li>
+
+                <li>
+                    <a href="brands.html">
+                        Brands
+                    </a>
+                </li>
+
+                <li>
+                    <a href="packages.html">
+                        Packages
+                    </a>
+                </li>
+
+                <li>
+                    <a href="testimonials.html">
+                        Testimonials
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faq.html">
+                        FAQ
+                    </a>
+                </li>
+
+                <li>
+                    <a href="leads.html">
+                        Leads
+                    </a>
+                </li>
+
+                <li>
+                    <a href="statistics.html">
+                        Statistics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="owner.html">
+                        Owner Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        Analytics
+                    </a>
+                </li>
+<li>
+    <a href="../index.html">
+        Go to Website
+    </a>
+</li>
+                <li>
+                    <a href="#" onclick="logout()">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="mainContent">
+
+            <h1>Dashboard</h1>
+
+            <div class="cardGrid">
+
+                <div class="card">
+                    <h3>Gallery Images</h3>
+                    <h1 id="galleryCount">0</h1>
+                    <p>Total uploaded images</p>
+                </div>
+
+                <div class="card">
+                    <h3>Services</h3>
+                    <h1 id="serviceCount">0</h1>
+                    <p>Active services</p>
+                </div>
+
+                <div class="card">
+                    <h3>Blogs</h3>
+                    <h1 id="blogCount">0</h1>
+                    <p>Published articles</p>
+                </div>
+
+                <div class="card">
+                    <h3>Testimonials</h3>
+                    <h1 id="testimonialCount">0</h1>
+                    <p>Customer reviews</p>
+                </div>
+
+                <div class="card">
+                    <h3>Leads</h3>
+                    <h1 id="leadCount">0</h1>
+                    <p>Customer enquiries</p>
+                </div>
+
+                <div class="card">
+                    <h3>Visitors</h3>
+                    <h1 id="visitorCount">0</h1>
+                    <p>Website visitors</p>
+                </div>
+
+            </div>
+
+            <h2>Recent Activity</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Gallery</td>
+                        <td>New image uploaded</td>
+                        <td>Today</td>
+                    </tr>
+
+                    <tr>
+                        <td>Blog</td>
+                        <td>Blog published</td>
+                        <td>Today</td>
+                    </tr>
+
+                    <tr>
+                        <td>Lead</td>
+                        <td>New enquiry received</td>
+                        <td>Today</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

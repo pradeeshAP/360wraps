@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "question": "How long does PPF last?",
+      "answer": "Premium paint protection films generally last between 5 to 10 years depending on maintenance and driving conditions."
+    },
+    {
+      "id": 2,
+      "question": "Is ceramic coating better than PPF?",
+      "answer": "PPF provides physical protection against scratches and chips, whereas ceramic coating enhances gloss and hydrophobic properties. Many customers choose both for complete protection."
+    },
+    {
+      "id": 3,
+      "question": "How long does a vinyl wrap last?",
+      "answer": "A premium wrap can last between 5 to 7 years with proper care, regular washing, and avoiding harsh chemicals."
+    },
+    {
+      "id": 4,
+      "question": "Can wraps be removed without damaging paint?",
+      "answer": "Yes. Professionally installed wraps can be safely removed without damaging factory paint when done by experienced installers."
+    }
+  ]
+}

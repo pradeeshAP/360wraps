@@ -1,0 +1,28 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "title": "PPF vs Ceramic Coating: Which One Should You Choose?",
+      "category": "Paint Protection Film",
+      "readTime": "5 Min Read",
+      "image": "images/blogs/blog1.jpg",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Top Wrap Colors For 2026",
+      "category": "Wraps",
+      "readTime": "4 Min Read",
+      "image": "images/blogs/blog2.jpg",
+      "featured": false
+    },
+    {
+      "id": 3,
+      "title": "How To Maintain Vinyl Wraps",
+      "category": "Care Tips",
+      "readTime": "6 Min Read",
+      "image": "images/blogs/blog3.jpg",
+      "featured": false
+    }
+  ]
+}

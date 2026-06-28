@@ -1,0 +1,28 @@
+{
+  "packages": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "price": 4999,
+      "currency": "INR",
+      "popular": false,
+      "features": ["Exterior Wash", "Interior Cleaning", "Wax Polish", "Tyre Dressing"]
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "price": 19999,
+      "currency": "INR",
+      "popular": true,
+      "features": ["Ceramic Coating", "Paint Correction", "Glass Treatment", "Interior Protection", "Wheel Cleaning"]
+    },
+    {
+      "id": "ultimate",
+      "name": "Ultimate",
+      "price": 99999,
+      "currency": "INR",
+      "popular": false,
+      "features": ["PPF Protection", "Ceramic Coating", "Interior Detailing", "Glass Protection", "Annual Maintenance"]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Manager | 360 Wraps</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+         <aside class="sidebar">
+
+            <div class="logo">
+                360 WRAPS
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="dashboard.html">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="gallery.html">
+                        Gallery
+                    </a>
+                </li>
+
+                <li>
+                    <a href="services.html">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="blogs.html">
+                        Blogs
+                    </a>
+                </li>
+
+                <li>
+                    <a href="brands.html">
+                        Brands
+                    </a>
+                </li>
+
+                <li>
+                    <a href="packages.html">
+                        Packages
+                    </a>
+                </li>
+
+                <li>
+                    <a href="testimonials.html">
+                        Testimonials
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faq.html">
+                        FAQ
+                    </a>
+                </li>
+
+                <li>
+                    <a href="leads.html">
+                        Leads
+                    </a>
+                </li>
+
+                <li>
+                    <a href="statistics.html">
+                        Statistics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="owner.html">
+                        Owner Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        Analytics
+                    </a>
+                </li>
+<li>
+    <a href="../index.html">
+        Go to Website
+    </a>
+</li>
+                <li>
+                    <a href="#" onclick="logout()">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <main class="mainContent">
+
+            <h1>Blog Manager</h1>
+
+            <div class="uploadSection">
+
+                <div class="formGroup">
+                    <label>Blog Title</label>
+                    <input type="text" placeholder="PPF vs Ceramic Coating">
+                </div>
+
+                <div class="formGroup">
+                    <label>Author</label>
+                    <input type="text" placeholder="360 Wraps">
+                </div>
+
+                <div class="formGroup">
+                    <label for="date">Date</label>
+                    <input id="date" type="date" title="Select date">
+                </div>
+
+                <div class="formGroup">
+                    <label for="thumbnail">Thumbnail Image</label>
+                    <input id="thumbnail" type="file" accept="image/*" title="Thumbnail Image">
+                </div>
+
+                <div class="formGroup">
+                    <label>Description</label>
+                    <textarea placeholder="Enter blog content"></textarea>
+                </div>
+
+                <button class="saveBtn">
+                    Publish Blog
+                </button>
+
+            </div>
+
+
+            <h2>Published Blogs</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>PPF vs Ceramic Coating</td>
+                        <td>360 Wraps</td>
+                        <td>21-06-2026</td>
+
+                        <td>
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Best Wrap Colors</td>
+                        <td>360 Wraps</td>
+                        <td>22-06-2026</td>
+
+                        <td>
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </main>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/blogs.js"></script>
+
+</body>
+
+</html>

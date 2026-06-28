@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact 360 Wraps Nagercoil for PPF, vinyl wraps, ceramic coating and detailing. Get a free quote today.">
+    <title>Contact | 360 Wraps Nagercoil</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="loader" aria-hidden="true">
+        <h1>360 WRAPS</h1>
+    </div>
+
+    <div class="progressBar" aria-hidden="true"></div>
+
+    <nav>
+        <a href="index.html" class="logo">360 WRAPS</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="bikes.html">Bikes</a></li>
+            <li><a href="cars.html">Cars</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="contactPage">
+
+        <div class="contactFormSection">
+            <span>GET IN TOUCH</span>
+            <h1>Request a Quote</h1>
+            <p>Tell us about your vehicle and the service you need. Our team will get back to you within 24 hours.</p>
+
+            <form class="contactForm" onsubmit="return validateForm()">
+                <div class="formRow">
+                    <div>
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" required>
+                    </div>
+                </div>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@email.com" required>
+
+                <label for="vehicle">Vehicle Type</label>
+                <select id="vehicle" name="vehicle">
+                    <option value="">Select vehicle type</option>
+                    <option value="car">Car</option>
+                    <option value="bike">Bike</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="service">Service Interested In</label>
+                <select id="service" name="service">
+                    <option value="">Select a service</option>
+                    <option value="ppf">Paint Protection Film</option>
+                    <option value="wrap">Vinyl Wrap</option>
+                    <option value="ceramic">Ceramic Coating</option>
+                    <option value="graphics">Graphics Kit</option>
+                    <option value="detailing">Detailing</option>
+                    <option value="package">Service Package</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us about your vehicle and requirements..." required></textarea>
+
+                <button type="submit">Send Enquiry</button>
+            </form>
+        </div>
+
+        <div class="contactSidebar">
+            <h3>Studio Details</h3>
+
+            <div class="infoBox">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:+919003423638" style="color:#999;text-decoration:none">+91 90034 23638</a></p>
+                </div>
+            </div>
+
+            <div class="infoBox">
+                <i class="fa-brands fa-whatsapp"></i>
+                <div>
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/919003423638" style="color:#999;text-decoration:none">+91 90034 23638</a></p>
+                </div>
+            </div>
+
+            <div class="infoBox">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h3>Email</h3>
+                    <p>info@360wraps.com</p>
+                </div>
+            </div>
+
+            <div class="infoBox">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h3>Working Hours</h3>
+                    <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+
+            <div class="infoBox">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h3>Location</h3>
+                    <p>Nagercoil, Tamil Nadu, India</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contactSection">
+        <div class="contactRight" style="grid-column: 1 / -1; padding: 0 8% 80px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.865887654321!2d77.4115!3d8.1833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0852c4c4c4c4c5%3A0x0!2sNagercoil%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1719000000000!5m2!1sen!2sin" title="360 Wraps studio location" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:400px;border:none;border-radius:24px;"></iframe>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footerTop">
+            <div class="footerColumn">
+                <h2>360 WRAPS</h2>
+                <p>Premium vehicle protection and customization studio delivering world-class wraps, PPF, graphics and detailing.</p>
+            </div>
+            <div class="footerColumn">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="bikes.html">Bikes</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footerColumn">
+                <h3>Services</h3>
+                <ul>
+                    <li>Paint Protection Film</li>
+                    <li>Vinyl Wraps</li>
+                    <li>Graphics Kits</li>
+                    <li>Ceramic Coating</li>
+                    <li>Detailing</li>
+                </ul>
+            </div>
+            <div class="footerColumn">
+                <h3>Connect</h3>
+                <div class="footerSocial">
+                    <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919003423638" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footerBottom">
+            <p>© 2026 360 Wraps Nagercoil. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919003423638" class="whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <a href="#" class="backButton" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <script src="js/main.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const pkg = params.get("package");
+        if (pkg) {
+            const serviceSelect = document.getElementById("service");
+            if (serviceSelect) serviceSelect.value = "package";
+            const message = document.getElementById("message");
+            if (message) message.value = "I'm interested in the " + pkg + " package.";
+        }
+    </script>
+</body>
+
+</html>

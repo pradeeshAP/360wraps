@@ -1,0 +1,10 @@
+{
+  "services": [
+    { "id": "ppf", "name": "Paint Protection Film", "image": "images/services/ppf.jpg", "description": "Preserve your vehicle with premium protection." },
+    { "id": "wrap", "name": "Vinyl Wraps", "image": "images/services/wrap.jpg", "description": "Transform your vehicle with custom colors and finishes." },
+    { "id": "graphics", "name": "Graphics Kits", "image": "images/services/graphics.jpg", "description": "Racing-inspired and custom graphics packages." },
+    { "id": "ceramic", "name": "Ceramic Coating", "image": "images/services/ceramic.jpg", "description": "Long-lasting gloss and hydrophobic protection." },
+    { "id": "custompaint", "name": "Custom Paint", "image": "images/services/custompaint.jpg", "description": "Unique paint jobs tailored to your vision." },
+    { "id": "detailing", "name": "Detailing", "image": "images/services/detailing.jpg", "description": "Complete interior and exterior rejuvenation." }
+  ]
+}

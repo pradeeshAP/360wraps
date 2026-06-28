@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | 360 Wraps</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                360 WRAPS
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="dashboard.html">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="gallery.html">
+                        Gallery
+                    </a>
+                </li>
+
+                <li>
+                    <a href="services.html">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="blogs.html">
+                        Blogs
+                    </a>
+                </li>
+
+                <li>
+                    <a href="brands.html">
+                        Brands
+                    </a>
+                </li>
+
+                <li>
+                    <a href="packages.html">
+                        Packages
+                    </a>
+                </li>
+
+                <li>
+                    <a href="testimonials.html">
+                        Testimonials
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faq.html">
+                        FAQ
+                    </a>
+                </li>
+
+                <li>
+                    <a href="leads.html">
+                        Leads
+                    </a>
+                </li>
+
+                <li>
+                    <a href="statistics.html">
+                        Statistics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="owner.html">
+                        Owner Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" onclick="logout()">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <main class="mainContent">
+
+            <h1>Customer Testimonials</h1>
+
+            <div class="uploadSection">
+
+                <div class="formGroup">
+                    <label>Customer Name</label>
+                    <input type="text" placeholder="John Peter">
+                </div>
+
+                <div class="formGroup">
+                    <label>Vehicle</label>
+                    <input type="text" placeholder="BMW M340i">
+                </div>
+
+                <div class="formGroup">
+                    <label for="rating">Rating</label>
+
+                    <select id="rating" title="Rating">
+
+                        <option>★★★★★</option>
+                        <option>★★★★</option>
+                        <option>★★★</option>
+
+                    </select>
+
+                </div>
+
+                <div class="formGroup">
+                    <label>Review</label>
+
+                    <textarea placeholder="Customer feedback"></textarea>
+
+                </div>
+
+                <div class="formGroup">
+                    <label for="customerImage">Customer Image</label>
+
+                    <input type="file" id="customerImage" title="Customer Image">
+
+                </div>
+
+                <button class="saveBtn">
+
+                    Add Testimonial
+
+                </button>
+
+            </div>
+
+
+            <h2>Testimonials List</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Vehicle</th>
+                        <th>Rating</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>John Peter</td>
+
+                        <td>BMW M340i</td>
+
+                        <td>★★★★★</td>
+
+                        <td>
+
+                            <button class="editBtn">
+                                Edit
+                            </button>
+
+                            <button class="deleteBtn">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </main>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/testimonials.js"></script>
+
+</body>
+
+</html>

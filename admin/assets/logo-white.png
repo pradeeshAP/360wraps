@@ -1,0 +1,40 @@
+const hero = document.querySelector(".hero");
+
+const images = [
+    "images/slider/slider.jpeg",
+    "images/slider/slider1.jpeg",
+    "images/slider/slider2.jpeg",
+    "images/slider/slider3.jpeg",
+    "images/slider/slider4.jpeg",
+    "images/slider/slider5.jpeg",
+    "images/slider/slider6.jpeg",
+    "images/slider/slider7.jpeg",
+    "images/slider/slider8.jpeg"
+];
+
+// Preload all images
+images.forEach(src => {
+    const img = new Image();
+    img.src = src;
+});
+
+let current = 0;
+
+hero.style.backgroundImage = `url('${images[0]}')`;
+
+setInterval(() => {
+
+    current = (current + 1) % images.length;
+
+    hero.classList.add("fade");
+
+    setTimeout(() => {
+
+        hero.style.backgroundImage =
+            `url('${images[current]}')`;
+
+        hero.classList.remove("fade");
+
+    }, 500);
+
+}, 4000);

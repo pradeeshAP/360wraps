@@ -1,0 +1,24 @@
+{
+  "bikeBrands": [
+    { "name": "Yamaha", "logo": "images/logos/yamaha.png", "models": ["R15", "MT15", "Aerox"] },
+    { "name": "KTM", "logo": "images/logos/ktm.png", "models": ["Duke 390", "RC390", "ADV390"] },
+    { "name": "BMW Motorrad", "logo": "images/logos/bmw.png", "models": ["S1000RR", "M1000RR"] },
+    { "name": "Kawasaki", "logo": "images/logos/kawasaki.png", "models": ["Ninja ZX10R", "ZX6R"] },
+    { "name": "Ducati", "logo": "images/logos/ducati.png", "models": ["Panigale"] },
+    { "name": "Royal Enfield", "logo": "images/logos/royalenfield.png", "models": ["Himalayan", "GT650"] }
+  ],
+  "carBrands": [
+    { "name": "BMW", "logo": "images/logos/bmw.png", "models": ["M340i", "X5", "3 Series"] },
+    { "name": "Porsche", "logo": "images/logos/porsche.png", "models": ["911", "Cayenne", "Macan"] },
+    { "name": "Toyota", "logo": "images/logos/toyota.png", "models": ["Fortuner", "Innova"] },
+    { "name": "Volkswagen", "logo": "images/logos/vw.png", "models": ["Polo", "Virtus", "Taigun"] },
+    { "name": "Hyundai", "logo": "images/logos/hyundai.png", "models": ["i20", "Creta", "Venue"] },
+    { "name": "Honda", "logo": "images/logos/honda.png", "models": ["City", "Amaze", "Elevate"] }
+  ],
+  "materialPartners": {
+    "ppf": ["xpel", "3m", "suntek", "garware"],
+    "wraps": ["avery", "hexis", "oracal", "3m"],
+    "sunfilm": ["llumar", "garware", "3m"],
+    "ceramic": ["ceramicpro", "gtechniq", "carpro"]
+  }
+}

@@ -59,11 +59,23 @@
         });
     }
 
-    function init() {
-        initHeroEntrance();
+    function initPortraits() {
         initPortraitReveal(".aboutImage", ".aboutPortrait");
         initPortraitReveal(".teamCard", ".teamPortrait");
+    }
+
+    function init() {
+        initHeroEntrance();
         initTimelineLine();
+
+        // Defer once:true ScrollTrigger creation until full page load so trigger
+        // positions are computed against final layout, not a still-short
+        // DOMContentLoaded layout that could fire onEnter prematurely/permanently.
+        if (document.readyState === "complete") {
+            initPortraits();
+        } else {
+            window.addEventListener("load", initPortraits);
+        }
     }
 
     if (document.readyState === "loading") {

@@ -84,15 +84,55 @@ html.motion-enabled:not(.is-touch) body {
    Cinematic loader
    --------------------------------------------------------- */
 .loader {
-    flex-direction: column;
-    gap: 22px;
-    background: radial-gradient(circle at 50% 40%, #1a0303 0%, #000 70%);
+    background: #000;
     overflow: hidden;
+}
+
+.loaderPanel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: radial-gradient(circle at 50vw 40vh, #1a0303 0%, #000 70%);
+}
+
+.loaderPanelLeft {
+    left: 0;
+}
+
+.loaderPanelRight {
+    right: 0;
+}
+
+.loaderContent {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    animation: loaderContentIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes loaderContentIn {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .loader h1 {
     overflow: hidden;
     position: relative;
+}
+
+html.motion-reduced .loaderContent {
+    animation: none;
 }
 
 .loaderBar {
@@ -186,6 +226,14 @@ html.motion-reduced .rippleTarget:hover {
     will-change: auto;
 }
 
+/* Gallery pages can have 100+ .reveal cards at once — forcing will-change on
+   all of them upfront (before they're anywhere near viewport) promotes too
+   many simultaneous GPU layers and makes scrolling janky. Promote each card
+   only right as it reveals instead (handled in gallery.js). */
+.galleryCard.reveal {
+    will-change: auto;
+}
+
 html.motion-reduced .reveal {
     opacity: 1;
     filter: none;
@@ -211,6 +259,14 @@ html.motion-reduced .reveal {
 .rippleTarget {
     position: relative;
     overflow: hidden;
+}
+
+/* Floating fixed buttons also pick up .rippleTarget from magnetic.js —
+   keep them pinned to the viewport instead of falling back to relative. */
+.whatsapp.rippleTarget,
+.backButton.rippleTarget,
+.adminButton.rippleTarget {
+    position: fixed;
 }
 
 .rippleSpan {
@@ -476,12 +532,12 @@ html.motion-enabled:not(.is-touch) .brandCard3D {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 20, 20, 0.16);
 }
 
-.brandCard3D .brandCardOrbit {
+.brandCard3D .brandLogoWrap .brandCardOrbit {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 170px;
-    height: 170px;
+    width: 150px;
+    height: 150px;
     border: 1px dashed rgba(255, 255, 255, 0.14);
     border-radius: 50%;
     transform: translate(-50%, -50%);
@@ -502,8 +558,8 @@ html.motion-reduced .brandCardOrbit {
 .brandCard3D .brandLogoWrap {
     position: relative;
     z-index: 2;
-    width: 110px;
-    height: 110px;
+    width: 120px;
+    height: 120px;
     margin: 0 auto 22px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.07), transparent 70%);
@@ -514,8 +570,10 @@ html.motion-reduced .brandCardOrbit {
 }
 
 .brandCard3D .brandLogoWrap img {
-    width: 72px;
-    height: 72px;
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
     object-fit: contain;
 }
 
@@ -954,14 +1012,17 @@ html.motion-enabled:not(.is-touch) .lightbox {
     width: 35%;
     height: 100%;
     background: linear-gradient(75deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-    transform: skewX(-15deg);
-    transition: left 0.9s ease;
+    transform: skewX(-15deg) translateX(0);
+    transition: transform 0.9s ease;
     pointer-events: none;
     z-index: 3;
 }
 
 .galleryCard:hover::after {
-    left: 130%;
+    /* moves the sweep from left:-60% to left:130% (190% of card width), expressed
+       as translateX (% relative to this element's own 35%-of-card width) so the
+       animation runs on the compositor instead of triggering layout each frame */
+    transform: skewX(-15deg) translateX(542.86%);
 }
 
 /* Before / After reveal — opt-in via data-before + data-after */

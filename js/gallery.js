@@ -51,6 +51,7 @@ if (gallery && window.MODEL_GALLERIES) {
             img.src = item.src;
             img.alt = title + " project " + (index + 1);
             img.loading = index > 8 ? "lazy" : "eager";
+            img.decoding = "async";
             img.onerror = function () { card.remove(); };
 
             card.appendChild(img);
@@ -63,8 +64,17 @@ if (gallery && window.MODEL_GALLERIES) {
             const obs = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        obs.unobserve(entry.target);
+                        const el = entry.target;
+                        // Promote to its own GPU layer only right as it reveals —
+                        // with 100+ cards on this page, promoting them all upfront
+                        // is what was causing the scroll jank.
+                        el.style.willChange = "transform, opacity, filter";
+                        el.classList.add("visible");
+                        el.addEventListener("transitionend", function clear() {
+                            el.style.willChange = "";
+                            el.removeEventListener("transitionend", clear);
+                        });
+                        obs.unobserve(el);
                     }
                 });
             }, { threshold: 0.1 });

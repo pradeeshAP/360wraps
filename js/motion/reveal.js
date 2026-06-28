@@ -9,7 +9,8 @@
         ".founderLeft", ".founderRight", ".serviceCard3D", ".packageCard", ".projectRow",
         ".whyLeft", ".whyItem", ".testimonialSection .sectionTitle", ".blogContainer > *",
         ".faqLeft", ".faqItem", ".contactLeft", ".contactRight", ".brandCard3D", ".feature",
-        ".introSection", ".sectionHeading", ".aboutBlock", ".valueCard", ".teamCard", ".timelineItem"
+        ".introSection", ".sectionHeading", ".aboutBlock", ".aboutImage", ".valueCard",
+        ".teamCard", ".timelineItem", ".aboutCta"
     ];
     var SELECTOR = REVEAL_SELECTORS.join(",");
 
@@ -68,7 +69,16 @@
         if (window.MOTION && window.MOTION.reducedMotion) return;
 
         if (window.gsap && window.ScrollTrigger) {
-            initWithGSAP();
+            // Defer trigger creation until the page (images, fonts, hero canvas) has
+            // fully laid out — creating these against a still-short DOMContentLoaded
+            // layout can compute trigger positions that are already "behind" the
+            // current scroll, firing once:true onEnter callbacks immediately and
+            // permanently, before the user ever scrolls there.
+            if (document.readyState === "complete") {
+                initWithGSAP();
+            } else {
+                window.addEventListener("load", initWithGSAP);
+            }
         } else if ("IntersectionObserver" in window) {
             initFallback();
         } else {

@@ -43,7 +43,8 @@
       "Bash(xargs -I{} sh -c 'echo \"=== {} ===\"; head -5 \"{}\"')",
       "Bash(claude --version)",
       "Bash(claude mcp *)",
-      "Bash(git reset *)"
+      "Bash(git reset *)",
+      "Bash(curl -s http://localhost:8421/css/style.css)"
     ]
   }
 }

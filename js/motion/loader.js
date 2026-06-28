@@ -32,14 +32,19 @@
         setBar(100);
 
         setTimeout(function () {
-            if (window.gsap) {
-                gsap.to(loader.querySelector("h1"), { y: -20, duration: 0.6, ease: "power2.in" });
-                gsap.to(loader, {
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "power2.inOut",
+            var content = loader.querySelector(".loaderContent");
+            var panelLeft = loader.querySelector(".loaderPanelLeft");
+            var panelRight = loader.querySelector(".loaderPanelRight");
+
+            if (window.gsap && content && panelLeft && panelRight) {
+                var tl = gsap.timeline({
                     onComplete: function () { loader.style.display = "none"; }
                 });
+                // Logo + bar dissolve and lift first...
+                tl.to(content, { opacity: 0, y: -16, scale: 0.9, duration: 0.45, ease: "power2.in" });
+                // ...then the two halves push apart like doors, revealing the page.
+                tl.to(panelLeft, { xPercent: -100, duration: 0.9, ease: "power3.inOut" }, 0.15);
+                tl.to(panelRight, { xPercent: 100, duration: 0.9, ease: "power3.inOut" }, 0.15);
             } else {
                 loader.style.transition = "opacity .8s";
                 loader.style.opacity = "0";

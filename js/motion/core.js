@@ -30,11 +30,11 @@
         if (reducedMotion || typeof window.Lenis === "undefined") return null;
 
         var lenis = new window.Lenis({
-            duration: 1.05,
-            easing: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); },
+            duration: 0.65,
+            easing: function (t) { return 1 - Math.pow(1 - t, 3); },
             smoothWheel: true,
-            wheelMultiplier: 1,
-            touchMultiplier: 1.15,
+            wheelMultiplier: 1.3,
+            touchMultiplier: 1.3,
             normalizeWheel: true
         });
 

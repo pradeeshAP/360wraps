@@ -76,12 +76,16 @@
     function initScrollTransition() {
         if (reduced || !window.gsap || !window.ScrollTrigger) return;
         var overlay = hero.querySelector(".heroOverlay");
+        var slides = hero.querySelectorAll(".hero-slide");
+        var scene = hero.querySelector(".heroScene");
 
-        gsap.timeline({
+        var tl = gsap.timeline({
             scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
         })
-            .to(overlay, { opacity: 0, y: -60, scale: 0.94, ease: "none" }, 0)
-            .to(hero, { filter: "brightness(0.55) blur(2px)", ease: "none" }, 0);
+            .to(overlay, { opacity: 0, y: -50, scale: 0.96, ease: "none" }, 0)
+            .to(slides, { scale: 1.12, ease: "none" }, 0);
+
+        if (scene) tl.to(scene, { opacity: 0, ease: "none" }, 0);
     }
 
     function initScene() {
@@ -120,8 +124,8 @@
             return new THREE.Points(geometry, material);
         }
 
-        var redLayer = makePoints(200, { x: 140, y: 90, z: 100 }, 0xff2b2b, 0.9, 0.5);
-        var whiteLayer = makePoints(120, { x: 160, y: 100, z: 110 }, 0xffffff, 0.55, 0.32);
+        var redLayer = makePoints(110, { x: 140, y: 90, z: 100 }, 0xff2b2b, 0.9, 0.5);
+        var whiteLayer = makePoints(70, { x: 160, y: 100, z: 110 }, 0xffffff, 0.55, 0.32);
         scene.add(redLayer, whiteLayer);
 
         var mouseX = 0, mouseY = 0;
@@ -164,8 +168,8 @@
     function init() {
         revealHeadline();
         initMouseParallax();
-        initScrollTransition();
         initScene();
+        initScrollTransition();
     }
 
     if (document.readyState === "loading") {

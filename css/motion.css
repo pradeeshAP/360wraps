@@ -213,61 +213,30 @@ html.motion-reduced .reveal {
 /* ---------------------------------------------------------
    Floating glass package cards — animated border + 3D tilt
    --------------------------------------------------------- */
-@property --border-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-}
-
 .packageCard {
     background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
     isolation: isolate;
 }
 
+html.motion-enabled:not(.is-touch) .packageCard {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
 .packageCard[data-tilt] {
-    transition: box-shadow 0.4s ease;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .packageCard[data-tilt]:hover {
+    border-color: rgba(255, 30, 30, 0.4);
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 45px rgba(255, 20, 20, 0.18);
-}
-
-.packageCard::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: conic-gradient(from var(--border-angle, 0deg),
-            transparent 0deg,
-            rgba(255, 30, 30, 0.95) 50deg,
-            transparent 130deg,
-            transparent 360deg);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.6;
-    animation: borderRotate 6s linear infinite;
-    pointer-events: none;
-    z-index: 0;
 }
 
 .packageCard.featured {
     border-color: rgba(255, 30, 30, 0.35);
-}
-
-.packageCard.featured::before {
-    opacity: 0.85;
-}
-
-@keyframes borderRotate {
-    to {
-        --border-angle: 360deg;
-    }
+    box-shadow: 0 0 0 1px rgba(255, 30, 30, 0.25), 0 20px 50px rgba(255, 0, 0, 0.12);
 }
 
 [data-tilt] {
@@ -298,10 +267,6 @@ html.motion-reduced .reveal {
 .galleryCard[data-tilt] {
     transform-style: preserve-3d;
     transition: box-shadow 0.4s ease, border-color 0.4s ease;
-}
-
-html.motion-reduced .packageCard::before {
-    animation: none;
 }
 
 /* ---------------------------------------------------------
@@ -464,8 +429,6 @@ html.motion-reduced .whatsapp {
    --------------------------------------------------------- */
 .testimonialCard {
     background: rgba(255, 255, 255, 0.045);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     transform: scale(0.92) rotateY(10deg);
     opacity: 0.5;
@@ -477,6 +440,11 @@ html.motion-reduced .whatsapp {
     opacity: 1;
     border-color: rgba(255, 30, 30, 0.3);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+html.motion-enabled:not(.is-touch) .testimonialCard {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .testimonialViewport {

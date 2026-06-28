@@ -7,6 +7,7 @@ if (gallery && window.MODEL_GALLERIES) {
     let images = [];
     let title = "Our Gallery";
     let subtitle = "Premium wraps, PPF and detailing projects";
+    let isAggregated = false;
 
     if (modelId && MODEL_GALLERIES[modelId]) {
         const model = MODEL_GALLERIES[modelId];
@@ -14,19 +15,23 @@ if (gallery && window.MODEL_GALLERIES) {
         subtitle = model.type === "bike"
             ? "Motorcycle customization projects"
             : "Automotive protection & wrap projects";
-        images = model.images.slice();
+        images = model.images.map(function (src) { return { src: src, type: model.type }; });
         sessionStorage.removeItem("galleryModel");
     } else {
+        isAggregated = true;
+        const seen = {};
         Object.values(MODEL_GALLERIES).forEach(function (model) {
-            images.push.apply(images, model.images);
-        });
-        images = images.filter(function (src, index, arr) {
-            return arr.indexOf(src) === index;
+            model.images.forEach(function (src) {
+                if (seen[src]) return;
+                seen[src] = true;
+                images.push({ src: src, type: model.type });
+            });
         });
     }
 
     if (titleEl) titleEl.textContent = title;
     if (subtitleEl) subtitleEl.textContent = subtitle;
+    gallery.dataset.aggregated = isAggregated ? "1" : "0";
 
     const viewAllBtn = document.getElementById("viewAllGallery");
     if (viewAllBtn && modelId && MODEL_GALLERIES[modelId]) {
@@ -36,13 +41,14 @@ if (gallery && window.MODEL_GALLERIES) {
     if (!images.length) {
         gallery.innerHTML = "<p class='galleryEmpty'>No images available for this model yet.</p>";
     } else {
-        images.forEach(function (src, index) {
+        images.forEach(function (item, index) {
             const card = document.createElement("div");
             card.className = "galleryCard reveal";
+            card.dataset.type = item.type;
             card.style.transitionDelay = Math.min(index * 0.05, 0.4) + "s";
 
             const img = document.createElement("img");
-            img.src = src;
+            img.src = item.src;
             img.alt = title + " project " + (index + 1);
             img.loading = index > 8 ? "lazy" : "eager";
             img.onerror = function () { card.remove(); };
@@ -50,6 +56,8 @@ if (gallery && window.MODEL_GALLERIES) {
             card.appendChild(img);
             gallery.appendChild(card);
         });
+
+        gallery.dispatchEvent(new CustomEvent("gallery:rendered"));
 
         if ("IntersectionObserver" in window) {
             const obs = new IntersectionObserver(function (entries) {

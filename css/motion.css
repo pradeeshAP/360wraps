@@ -134,6 +134,21 @@ html.motion-enabled:not(.is-touch) body {
     transition: transform 0.15s ease-out;
 }
 
+.btn,
+.rippleTarget {
+    transition: transform 0.15s ease-out, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.btn:hover,
+.rippleTarget:hover {
+    box-shadow: 0 0 0 1px rgba(255, 30, 30, 0.4), 0 12px 32px rgba(255, 20, 20, 0.35), 0 0 28px rgba(255, 20, 20, 0.25);
+}
+
+html.motion-reduced .btn:hover,
+html.motion-reduced .rippleTarget:hover {
+    box-shadow: none;
+}
+
 /* ---------------------------------------------------------
    Reveal upgrade — sections emerge from 3D depth, not flat fade
    --------------------------------------------------------- */
@@ -706,12 +721,208 @@ html.motion-enabled:not(.is-touch) .testimonialCard {
 }
 
 /* ---------------------------------------------------------
+   Gallery — true masonry, filter pills, lightbox
+   --------------------------------------------------------- */
+.galleryGrid {
+    display: block;
+    column-count: 3;
+    column-gap: 24px;
+}
+
+.galleryCard {
+    margin-bottom: 24px;
+    break-inside: avoid;
+}
+
+.galleryCard img {
+    height: auto;
+}
+
+@media (max-width: 992px) {
+    .galleryGrid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .galleryGrid {
+        column-count: 1;
+    }
+}
+
+.galleryFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding: 0 8% 40px;
+}
+
+.filterPill {
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ddd;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.filterPill:hover {
+    border-color: rgba(255, 30, 30, 0.5);
+    color: #fff;
+}
+
+.filterPill.active {
+    background: linear-gradient(90deg, #ff1414, #ff6a6a);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 20, 20, 0.35);
+}
+
+.galleryCard.filterHidden {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+/* Lightbox */
+body.lightboxOpen {
+    overflow: hidden;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 2, 2, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+html.motion-enabled:not(.is-touch) .lightbox {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightboxStage {
+    max-width: 88vw;
+    max-height: 84vh;
+    transform: scale(0.92);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox.active .lightboxStage {
+    transform: scale(1);
+}
+
+.lightboxImg {
+    max-width: 88vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.lightboxClose,
+.lightboxPrev,
+.lightboxNext {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.lightboxClose:hover,
+.lightboxPrev:hover,
+.lightboxNext:hover {
+    background: rgba(255, 30, 30, 0.4);
+}
+
+.lightboxClose {
+    top: 28px;
+    right: 28px;
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+}
+
+.lightboxPrev,
+.lightboxNext {
+    top: 50%;
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+    transform: translateY(-50%);
+}
+
+.lightboxPrev {
+    left: 28px;
+}
+
+.lightboxNext {
+    right: 28px;
+}
+
+.lightboxCounter {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+
+    .lightboxPrev,
+    .lightboxNext {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .lightboxClose {
+        top: 16px;
+        right: 16px;
+    }
+
+    .lightboxPrev {
+        left: 10px;
+    }
+
+    .lightboxNext {
+        right: 10px;
+    }
+}
+
+/* ---------------------------------------------------------
    Gallery — premium hover lift, light sweep, reflection
    --------------------------------------------------------- */
 .galleryCard {
     position: relative;
     isolation: isolate;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease, opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     transform-style: preserve-3d;
 }
 
@@ -863,6 +1074,72 @@ html.motion-enabled:not(.is-touch) .testimonialCard {
     }
 
     .heroScene {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------
+   Navigation — glass-on-scroll + animated link indicator
+   --------------------------------------------------------- */
+nav {
+    transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+nav.scrolled {
+    background: rgba(8, 3, 3, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+html.motion-enabled:not(.is-touch) nav.scrolled {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+nav ul li a {
+    position: relative;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #ff1414, #ff6a6a);
+    box-shadow: 0 0 8px rgba(255, 20, 20, 0.6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    transform: scaleX(1);
+}
+
+@media screen and (max-width: 992px) {
+    #navLinks {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+        background: rgba(10, 4, 4, 0.92);
+    }
+
+    html.motion-enabled:not(.is-touch) #navLinks {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    #navLinks.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    nav ul li a::after {
         display: none;
     }
 }

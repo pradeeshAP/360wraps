@@ -22,7 +22,28 @@
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/reveal.js)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/cursor.js)",
       "Bash(python3 -c ' *)",
-      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/about-motion.js)"
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/about-motion.js)",
+      "Bash(gh api *)",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/)",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(d['type'], d['name'], d.get\\('size'\\)\\) for d in data]\")",
+      "Bash(curl -s https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/skill.json)",
+      "Bash(curl -s https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/README.md)",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude-plugin)",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(d['type'], d['name']\\) for d in data]\")",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude)",
+      "Bash(curl -s https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/.claude-plugin/marketplace.json)",
+      "Bash(curl -s https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/.claude-plugin/plugin.json)",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude/skills)",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude/skills/ui-ux-pro-max)",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(d['type'], d['name'], d.get\\('size',''\\)\\) for d in data]\")",
+      "Bash(curl -s https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude/skills/ui-ux-pro-max/scripts)",
+      "Bash(mkdir -p /Users/prad/Downloads/360_wraps_project_files/.claude/skills)",
+      "Bash(cp -R /private/tmp/claude-501/-Users-prad-Downloads-360-wraps-project-files/634b24c2-0a5a-403c-a03d-fac3a39a82b3/scratchpad/ui-ux-pro-max-skill/.claude/skills/* /Users/prad/Downloads/360_wraps_project_files/.claude/skills/)",
+      "Bash(xargs -I{} sh -c 'echo \"=== {} ===\"; head -5 \"{}\"')",
+      "Bash(claude --version)",
+      "Bash(claude mcp *)",
+      "Bash(git reset *)"
     ]
   }
 }

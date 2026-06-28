@@ -334,6 +334,66 @@ html.motion-reduced .packageCard::before {
 }
 
 /* ---------------------------------------------------------
+   Contact — interactive cards, form focus glow, map reveal, CTA pulse
+   --------------------------------------------------------- */
+.infoBox {
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin: -10px -14px;
+    transition: background 0.4s ease, transform 0.4s ease;
+}
+
+.infoBox:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateX(6px);
+}
+
+.infoBox i {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.infoBox:hover i {
+    box-shadow: 0 0 0 6px rgba(255, 20, 20, 0.12);
+    transform: scale(1.08);
+}
+
+.contactForm input:focus,
+.contactForm select:focus,
+.contactForm textarea:focus {
+    box-shadow: 0 0 0 3px rgba(255, 20, 20, 0.18);
+}
+
+.contactForm input,
+.contactForm select,
+.contactForm textarea {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.contactRight {
+    will-change: clip-path, opacity;
+}
+
+.whatsapp {
+    animation: whatsappPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes whatsappPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 30px rgba(37, 211, 102, 0.75), 0 0 0 8px rgba(37, 211, 102, 0.12);
+    }
+}
+
+html.motion-reduced .whatsapp {
+    animation: none;
+}
+
+/* ---------------------------------------------------------
    Founder — layered background glow, cinematic portrait, signature
    --------------------------------------------------------- */
 .founderSection {

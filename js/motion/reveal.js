@@ -6,7 +6,7 @@
     "use strict";
 
     var REVEAL_SELECTORS = [
-        ".founderLeft", ".founderRight", ".panel", ".packageCard", ".projectRow",
+        ".founderLeft", ".founderRight", ".serviceCard3D", ".packageCard", ".projectRow",
         ".whyLeft", ".whyItem", ".testimonialSection .sectionTitle", ".blogContainer > *",
         ".faqLeft", ".faqItem", ".contactLeft", ".contactRight", ".brandCard", ".feature",
         ".introSection", ".sectionHeading", ".aboutBlock", ".valueCard", ".teamCard", ".timelineItem"

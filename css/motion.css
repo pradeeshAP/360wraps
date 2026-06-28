@@ -270,32 +270,82 @@ html.motion-enabled:not(.is-touch) .packageCard {
 }
 
 /* ---------------------------------------------------------
-   Service panels — light sweep + active glow
+   Services — modern floating glass 3D card grid
    --------------------------------------------------------- */
-.panel {
-    isolation: isolate;
+.serviceShowcase {
+    padding: 100px 8%;
+    perspective: 1600px;
 }
 
-.panel::after {
+.serviceGrid3D {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.serviceCard3D {
+    border-radius: 26px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    isolation: isolate;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+html.motion-enabled:not(.is-touch) .serviceCard3D {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.serviceCard3D:hover {
+    border-color: rgba(255, 30, 30, 0.35);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 20, 20, 0.15);
+}
+
+.serviceCardMedia {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+}
+
+.serviceCardMedia::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: -60%;
-    width: 40%;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent 70%);
+}
+
+.serviceCardMedia img {
+    width: 100%;
     height: 100%;
-    background: linear-gradient(75deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    transform: skewX(-15deg);
-    transition: left 0.9s ease;
-    pointer-events: none;
-    z-index: 2;
+    object-fit: cover;
+    transition: transform 0.6s ease;
 }
 
-.panel:hover::after {
-    left: 130%;
+.serviceCard3D:hover .serviceCardMedia img {
+    transform: scale(1.08);
 }
 
-.panel.active {
-    box-shadow: 0 0 0 1px rgba(255, 30, 30, 0.45), 0 25px 60px rgba(0, 0, 0, 0.5);
+.serviceCardBody {
+    padding: 28px 30px 32px;
+}
+
+.serviceCardBody i {
+    font-size: 26px;
+    color: red;
+    margin-bottom: 14px;
+    display: inline-block;
+}
+
+.serviceCardBody h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.serviceCardBody p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 14.5px;
 }
 
 /* ---------------------------------------------------------

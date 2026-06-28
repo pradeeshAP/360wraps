@@ -18,7 +18,8 @@
       "mcp__Claude_in_Chrome__computer",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8421/images/founder/founder.jpeg)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/hero-scene.js)",
-      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/core.js)"
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/core.js)",
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/reveal.js)"
     ]
   }
 }

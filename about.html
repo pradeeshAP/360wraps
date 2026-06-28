@@ -43,6 +43,9 @@
     </section>
 
     <section class="aboutIntro">
+        <div class="founderGlow founderGlowOne" data-speed="-0.1" aria-hidden="true"></div>
+        <div class="founderGlow founderGlowTwo" data-speed="0.15" aria-hidden="true"></div>
+
         <div class="aboutBlock reveal reveal-left">
             <span>WHO WE ARE</span>
             <h2>Driven By Passion, Built With Precision</h2>
@@ -50,24 +53,30 @@
             <p>We work on everything from daily commuters to superbikes and luxury sedans — always using globally trusted materials and installation techniques that meet international standards.</p>
         </div>
         <div class="aboutImage reveal reveal-right" data-speed="0.1">
-            <img src="images/founder/founder.jpeg" alt="360 Wraps studio and team at work" loading="lazy" decoding="async">
+            <div class="aboutPortrait">
+                <img src="images/founder/founder.jpeg" alt="360 Wraps studio and team at work" loading="lazy" decoding="async">
+            </div>
         </div>
     </section>
 
     <section class="aboutStats">
-        <div class="valueCard reveal reveal-up" data-delay="0s">
+        <div class="valueCard reveal reveal-up" data-delay="0s" data-tilt data-tilt-max="8">
+            <span class="tiltGlow"></span>
             <h3 data-count="1500" data-suffix="+">1500+</h3>
             <p>Vehicles Protected</p>
         </div>
-        <div class="valueCard reveal reveal-up" data-delay="0.1s">
+        <div class="valueCard reveal reveal-up" data-delay="0.1s" data-tilt data-tilt-max="8">
+            <span class="tiltGlow"></span>
             <h3 data-count="7" data-suffix="">7</h3>
             <p>Years of Experience</p>
         </div>
-        <div class="valueCard reveal reveal-up" data-delay="0.2s">
+        <div class="valueCard reveal reveal-up" data-delay="0.2s" data-tilt data-tilt-max="8">
+            <span class="tiltGlow"></span>
             <h3 data-count="50" data-suffix="+">50+</h3>
             <p>Premium Material Brands</p>
         </div>
-        <div class="valueCard reveal reveal-up" data-delay="0.3s">
+        <div class="valueCard reveal reveal-up" data-delay="0.3s" data-tilt data-tilt-max="8">
+            <span class="tiltGlow"></span>
             <h3>100%</h3>
             <p>Customer-Focused Process</p>
         </div>
@@ -79,22 +88,26 @@
             <h2>What Sets Us Apart</h2>
         </div>
         <div class="valuesGrid">
-            <div class="valueCard reveal reveal-up">
+            <div class="valueCard reveal reveal-up" data-tilt data-tilt-max="8">
+                <span class="tiltGlow"></span>
                 <i class="fa-solid fa-shield-halved"></i>
                 <h3>Premium Materials Only</h3>
                 <p>We partner with XPEL, 3M, Avery Dennison, Ceramic Pro and other global leaders — never compromising on quality.</p>
             </div>
-            <div class="valueCard reveal reveal-up" data-delay="0.1s">
+            <div class="valueCard reveal reveal-up" data-delay="0.1s" data-tilt data-tilt-max="8">
+                <span class="tiltGlow"></span>
                 <i class="fa-solid fa-screwdriver-wrench"></i>
                 <h3>Expert Craftsmanship</h3>
                 <p>Every installer is trained in precision techniques — clean edges, bubble-free application and flawless finishing.</p>
             </div>
-            <div class="valueCard reveal reveal-up" data-delay="0.2s">
+            <div class="valueCard reveal reveal-up" data-delay="0.2s" data-tilt data-tilt-max="8">
+                <span class="tiltGlow"></span>
                 <i class="fa-solid fa-handshake"></i>
                 <h3>Transparent Process</h3>
                 <p>From consultation to delivery, we walk you through options, timelines and care instructions with complete honesty.</p>
             </div>
-            <div class="valueCard reveal reveal-up" data-delay="0.3s">
+            <div class="valueCard reveal reveal-up" data-delay="0.3s" data-tilt data-tilt-max="8">
+                <span class="tiltGlow"></span>
                 <i class="fa-solid fa-certificate"></i>
                 <h3>Warranty & Support</h3>
                 <p>Genuine product warranties plus after-sales support so your investment stays protected for years.</p>
@@ -108,6 +121,7 @@
             <h2>Milestones</h2>
         </div>
         <div class="timeline">
+            <div class="timelineLine" aria-hidden="true"><span class="timelineLineFill"></span></div>
             <div class="timelineItem reveal reveal-left">
                 <span>2019</span>
                 <h3>The Beginning</h3>
@@ -137,9 +151,11 @@
             <h2>Meet The Founder</h2>
         </div>
         <div class="teamCard reveal reveal-scale">
-            <img src="images/founder/founder.jpeg" alt="Aravind, Founder of 360 Wraps" loading="lazy" decoding="async">
+            <div class="teamPortrait">
+                <img src="images/founder/founder.jpeg" alt="Aravind, Founder of 360 Wraps" loading="lazy" decoding="async">
+            </div>
             <div>
-                <h3>Aravind</h3>
+                <h3 class="founderName">Aravind<span class="signatureUnderline" aria-hidden="true"></span></h3>
                 <span>Founder & Lead Installer</span>
                 <p>With a deep passion for automotive aesthetics and protection, Aravind built 360 Wraps on the principle that every vehicle — whether a daily rider or a weekend supercar — deserves the same level of care and precision.</p>
                 <div class="socialIcons">
@@ -152,6 +168,7 @@
     </section>
 
     <section class="aboutCta reveal reveal-up">
+        <div class="founderGlow founderGlowOne" data-speed="-0.1" aria-hidden="true"></div>
         <h2>Ready To Transform Your Vehicle?</h2>
         <p>Visit our studio or send us a message — we'd love to discuss your project.</p>
         <div class="heroButtons">
@@ -213,6 +230,7 @@
     <script src="js/main.js"></script>
     <script src="js/navbar.js"></script>
     <script src="js/counter.js"></script>
+    <script src="js/motion/about-motion.js"></script>
 </body>
 
 </html>

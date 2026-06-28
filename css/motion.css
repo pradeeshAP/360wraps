@@ -269,6 +269,21 @@ html.motion-enabled:not(.is-touch) .packageCard {
     transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
+.valueCard[data-tilt] {
+    position: relative;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+html.motion-enabled:not(.is-touch) .valueCard[data-tilt] {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.valueCard[data-tilt]:hover {
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45), 0 0 35px rgba(255, 20, 20, 0.15);
+}
+
 /* ---------------------------------------------------------
    Services — modern floating glass 3D card grid
    --------------------------------------------------------- */
@@ -554,9 +569,41 @@ html.motion-reduced .brandCardOrbit {
 }
 
 /* ---------------------------------------------------------
+   About — animated timeline progress line
+   --------------------------------------------------------- */
+.timeline {
+    position: relative;
+    padding-left: 28px;
+}
+
+.timelineLine {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.timelineLineFill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff1414, rgba(255, 20, 20, 0.25));
+    transform: scaleY(0);
+    transform-origin: top;
+}
+
+html.motion-reduced .timelineLineFill {
+    transform: scaleY(1);
+}
+
+/* ---------------------------------------------------------
    Founder — layered background glow, cinematic portrait, signature
    --------------------------------------------------------- */
-.founderSection {
+.founderSection,
+.aboutIntro,
+.aboutCta {
     position: relative;
     overflow: hidden;
 }
@@ -586,17 +633,24 @@ html.motion-reduced .brandCardOrbit {
 }
 
 .founderLeft,
-.founderRight {
+.founderRight,
+.aboutIntro .aboutBlock,
+.aboutIntro .aboutImage,
+.aboutCta > * {
     position: relative;
     z-index: 1;
 }
 
-.founderPortrait {
+.founderPortrait,
+.aboutPortrait,
+.teamPortrait {
     overflow: hidden;
     border-radius: 30px;
 }
 
-.founderPortrait img {
+.founderPortrait img,
+.aboutPortrait img,
+.teamPortrait img {
     display: block;
     border-radius: 30px;
 }
@@ -615,7 +669,8 @@ html.motion-reduced .brandCardOrbit {
     transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.founderRight.inView .signatureUnderline {
+.founderRight.inView .signatureUnderline,
+.teamCard.portraitInView .signatureUnderline {
     width: 64px;
 }
 

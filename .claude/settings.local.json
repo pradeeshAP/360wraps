@@ -21,7 +21,8 @@
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/core.js)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/reveal.js)",
       "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/cursor.js)",
-      "Bash(python3 -c ' *)"
+      "Bash(python3 -c ' *)",
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/about-motion.js)"
     ]
   }
 }

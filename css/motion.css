@@ -135,36 +135,40 @@ html.motion-enabled:not(.is-touch) body {
 }
 
 /* ---------------------------------------------------------
-   Reveal upgrade — depth + blur-in, replaces flat fade
+   Reveal upgrade — sections emerge from 3D depth, not flat fade
    --------------------------------------------------------- */
 .reveal {
     opacity: 0;
     filter: blur(6px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, opacity, filter;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-up {
-    transform: translateY(60px) scale(0.98);
+    transform: perspective(1000px) translateY(70px) translateZ(-90px) rotateX(10deg) scale(0.96);
 }
 
 .reveal-left {
-    transform: translateX(-70px) scale(0.98);
+    transform: perspective(1000px) translateX(-90px) translateZ(-90px) rotateY(14deg) scale(0.96);
 }
 
 .reveal-right {
-    transform: translateX(70px) scale(0.98);
+    transform: perspective(1000px) translateX(90px) translateZ(-90px) rotateY(-14deg) scale(0.96);
 }
 
 .reveal-scale {
-    transform: scale(0.92);
+    transform: perspective(1000px) translateZ(-140px) scale(0.88);
 }
 
 .reveal.visible {
     opacity: 1;
     filter: blur(0);
-    transform: none;
+    transform: perspective(1000px) translateX(0) translateY(0) translateZ(0) rotateX(0) rotateY(0) scale(1);
+    will-change: auto;
 }
 
 html.motion-reduced .reveal {

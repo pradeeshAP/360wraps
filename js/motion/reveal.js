@@ -8,7 +8,7 @@
     var REVEAL_SELECTORS = [
         ".founderLeft", ".founderRight", ".panel", ".packageCard", ".projectRow",
         ".whyLeft", ".whyItem", ".testimonialSection .sectionTitle", ".blogContainer > *",
-        ".faqLeft", ".faqItem", ".contactLeft", ".contactRight", ".brandCard",
+        ".faqLeft", ".faqItem", ".contactLeft", ".contactRight", ".brandCard", ".feature",
         ".introSection", ".sectionHeading", ".aboutBlock", ".valueCard", ".teamCard", ".timelineItem"
     ];
     var SELECTOR = REVEAL_SELECTORS.join(",");

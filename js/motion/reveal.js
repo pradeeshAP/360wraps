@@ -1,0 +1,84 @@
+/**
+ * Scroll-driven reveal system — GSAP ScrollTrigger when available,
+ * IntersectionObserver fallback otherwise. Replaces js/animation.js.
+ */
+(function () {
+    "use strict";
+
+    var REVEAL_SELECTORS = [
+        ".founderLeft", ".founderRight", ".panel", ".packageCard", ".projectRow",
+        ".whyLeft", ".whyItem", ".testimonialSection .sectionTitle", ".blogContainer > *",
+        ".faqLeft", ".faqItem", ".contactLeft", ".contactRight", ".brandCard",
+        ".introSection", ".sectionHeading", ".aboutBlock", ".valueCard", ".teamCard", ".timelineItem"
+    ];
+    var SELECTOR = REVEAL_SELECTORS.join(",");
+
+    function applyClasses() {
+        var variants = ["reveal-up", "reveal-left", "reveal-right", "reveal-scale"];
+        document.querySelectorAll(SELECTOR).forEach(function (el, index) {
+            if (el.classList.contains("reveal")) return;
+            var variant = el.dataset.reveal || variants[index % variants.length];
+            el.classList.add("reveal", variant);
+            if (el.dataset.delay) el.style.transitionDelay = el.dataset.delay;
+        });
+    }
+
+    function initWithGSAP() {
+        var groups = {};
+        document.querySelectorAll(SELECTOR).forEach(function (el) {
+            var parent = el.parentElement;
+            var key = parent ? (parent.className || "root") : "root";
+            groups[key] = groups[key] || [];
+            groups[key].push(el);
+        });
+
+        Object.keys(groups).forEach(function (key) {
+            groups[key].forEach(function (el, i) {
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 88%",
+                    once: true,
+                    onEnter: function () {
+                        var hasExplicitDelay = !!el.dataset.delay;
+                        setTimeout(function () {
+                            el.classList.add("visible");
+                        }, hasExplicitDelay ? 0 : Math.min(i * 70, 350));
+                    }
+                });
+            });
+        });
+    }
+
+    function initFallback() {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+
+        document.querySelectorAll(SELECTOR).forEach(function (el) { observer.observe(el); });
+    }
+
+    function init() {
+        applyClasses();
+
+        if (window.MOTION && window.MOTION.reducedMotion) return;
+
+        if (window.gsap && window.ScrollTrigger) {
+            initWithGSAP();
+        } else if ("IntersectionObserver" in window) {
+            initFallback();
+        } else {
+            document.querySelectorAll(SELECTOR).forEach(function (el) { el.classList.add("visible"); });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();

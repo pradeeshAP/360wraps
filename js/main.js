@@ -57,18 +57,6 @@ window.addEventListener("scroll", function () {
     }
 });
 
-const loader = document.querySelector(".loader");
-if (loader) {
-    window.addEventListener("load", function () {
-        setTimeout(function () {
-            loader.style.opacity = "0";
-            setTimeout(function () {
-                loader.style.display = "none";
-            }, 1000);
-        }, 800);
-    });
-}
-
 document.querySelectorAll(".packageCard button").forEach(function (btn) {
     btn.addEventListener("click", function () {
         const packageName = this.closest(".packageCard")?.querySelector("h3")?.textContent || "Package";

@@ -316,5 +316,20 @@ window.MODEL_GALLERIES = {
 
 function openModelGallery(modelId) {
     sessionStorage.setItem("galleryModel", modelId);
-    window.location.href = "gallery.html";
+
+    var reduced = window.MOTION && window.MOTION.reducedMotion;
+    if (reduced) {
+        window.location.href = "gallery.html";
+        return;
+    }
+
+    var overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:#000;opacity:0;z-index:999999;" +
+        "pointer-events:none;transition:opacity .4s ease;";
+    document.body.appendChild(overlay);
+    requestAnimationFrame(function () { overlay.style.opacity = "1"; });
+
+    setTimeout(function () {
+        window.location.href = "gallery.html";
+    }, 380);
 }

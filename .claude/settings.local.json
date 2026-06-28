@@ -3,7 +3,9 @@
     "allow": [
       "Bash(git rm *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/model-galleries.js)",
+      "Bash(node --check /Users/prad/Downloads/360_wraps_project_files/js/motion/gallery-motion.js)"
     ]
   }
 }

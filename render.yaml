@@ -24,7 +24,7 @@ services:
     region: singapore
     healthCheckPath: /api/health
     autoDeploy: false
-    preDeployCommand: cd backend && npx prisma migrate deploy
+
     envVars:
       - key: NODE_ENV
         value: production

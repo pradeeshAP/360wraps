@@ -13,151 +13,29 @@
 
     <div class="container">
 
-        <aside class="sidebar">
-
-            <div class="logo">
-                360 WRAPS
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="dashboard.html">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Gallery
-                    </a>
-                </li>
-
-                <li>
-                    <a href="services.html">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="blogs.html">
-                        Blogs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="brands.html">
-                        Brands
-                    </a>
-                </li>
-
-                <li>
-                    <a href="packages.html">
-                        Packages
-                    </a>
-                </li>
-
-                <li>
-                    <a href="testimonials.html">
-                        Testimonials
-                    </a>
-                </li>
-
-                <li>
-                    <a href="faq.html">
-                        FAQ
-                    </a>
-                </li>
-
-                <li>
-                    <a href="leads.html">
-                        Leads
-                    </a>
-                </li>
-
-                <li>
-                    <a href="statistics.html">
-                        Statistics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="owner.html">
-                        Owner Profile
-                    </a>
-                </li>
-
-                <li>
-                    <a href="settings.html">
-                        Settings
-                    </a>
-                </li>
-
-                <li>
-                    <a href="analytics.html">
-                        Analytics
-                    </a>
-                </li>
-                <li>
-                    <a href="../index.html">
-                        Go to Website
-                    </a>
-                </li>
-                <li>
-                    <a href="#" onclick="logout()">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <main class="mainContent">
 
             <h1>Website Settings</h1>
 
-            <div class="uploadSection">
+            <h2>General</h2>
+            <div id="websiteSettingsRoot"></div>
 
-                <div class="formGroup">
-                    <label for="phone">Phone Number</label>
-                    <input id="phone" type="text" name="phone" placeholder="e.g. +1 555-555-5555" title="Phone Number">
-                </div>
+            <h2>Contact Information</h2>
+            <div id="contactInfoRoot"></div>
 
-                <div class="formGroup">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" name="email" placeholder="you@example.com" title="Email Address">
-                </div>
-
-                <div class="formGroup">
-                    <label for="address">Address</label>
-                    <textarea id="address" name="address" placeholder="Street, City, State, ZIP"
-                        title="Address"></textarea>
-                </div>
-
-                <div class="formGroup">
-                    <label for="instagram">Instagram Link</label>
-                    <input id="instagram" type="url" name="instagram" placeholder="https://instagram.com/yourprofile"
-                        title="Instagram Link">
-                </div>
-
-                <div class="formGroup">
-                    <label for="whatsapp">WhatsApp Link</label>
-                    <input id="whatsapp" type="url" name="whatsapp" placeholder="https://wa.me/15555555555"
-                        title="WhatsApp Link">
-                </div>
-
-                <button class="saveBtn">
-                    Save Settings
-                </button>
-
-            </div>
+            <h2>Social Media Links</h2>
+            <div id="socialMediaRoot"></div>
 
         </main>
 
     </div>
 
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
     <script src="js/settings.js"></script>
 
 </body>

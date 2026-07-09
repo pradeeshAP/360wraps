@@ -1,0 +1,68 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo. Render
+# reads this file once to create the service, then every secret-valued
+# envVar below (sync: false) prompts you to paste a real value in the
+# dashboard — nothing sensitive lives in this file or in git.
+#
+# autoDeploy is deliberately off: deploys are triggered by the GitHub
+# Actions workflow (.github/workflows/ci-cd.yml) only after CI passes on
+# main, via this service's Deploy Hook URL (Settings -> Deploy Hook in the
+# Render dashboard, stored as the RENDER_DEPLOY_HOOK_URL repo secret).
+#
+# "starter" plan (not "free") is required for the zero-downtime behavior
+# described in DEPLOYMENT.md — Render's free web services spin down after
+# inactivity, which defeats an always-on rolling deploy.
+
+services:
+  - type: web
+    name: 360-wraps
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: false
+    preDeployCommand: cd backend && npx prisma migrate deploy
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5001"
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 30d
+      - key: BCRYPT_SALT_ROUNDS
+        value: "12"
+      - key: LOGIN_RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: LOGIN_RATE_LIMIT_MAX
+        value: "10"
+      - key: ACCOUNT_LOCK_MAX_ATTEMPTS
+        value: "5"
+      - key: ACCOUNT_LOCK_DURATION_MS
+        value: "900000"
+      - key: PASSWORD_RESET_EXPIRES_MIN
+        value: "15"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: RATE_LIMIT_MAX
+        value: "100"
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

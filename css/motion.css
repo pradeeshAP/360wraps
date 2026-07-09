@@ -126,7 +126,7 @@ html.motion-enabled:not(.is-touch) body {
     }
 }
 
-.loader h1 {
+.loader .loaderLogo {
     overflow: hidden;
     position: relative;
 }
@@ -198,9 +198,15 @@ html.motion-reduced .rippleTarget:hover {
     transform-style: preserve-3d;
     backface-visibility: hidden;
     will-change: transform, opacity, filter;
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.serviceCard3D.reveal {
+    transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-up {
@@ -332,7 +338,7 @@ html.motion-enabled:not(.is-touch) .packageCard {
     opacity: 1;
 }
 
-[data-tilt] > *:not(.tiltGlow) {
+[data-tilt]:not(.brandCard3D) > *:not(.tiltGlow) {
     position: relative;
     z-index: 2;
 }
@@ -505,138 +511,168 @@ html.motion-reduced .whatsapp {
     perspective: 1800px;
 }
 
+/* ── Premium full-bleed automotive brand card ── */
 .brandCard3D {
     position: relative;
-    min-height: 320px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 28px;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 28px;
-    text-align: center;
+    height: 340px;
+    border-radius: 20px;
     overflow: hidden;
     isolation: isolate;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.07);
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-html.motion-enabled:not(.is-touch) .brandCard3D {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
 .brandCard3D:hover {
-    border-color: rgba(255, 30, 30, 0.4);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 20, 20, 0.16);
+    border-color: rgba(255, 30, 30, 0.5);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), 0 0 50px rgba(255, 20, 20, 0.14);
 }
 
-.brandCard3D .brandLogoWrap .brandCardOrbit {
+.brandCard3D .brandCardBg {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 150px;
-    height: 150px;
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbitSpin 18s linear infinite;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-color: #111;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 0;
 }
 
-@keyframes orbitSpin {
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
+.brandCard3D:hover .brandCardBg {
+    transform: scale(1.08);
 }
 
-html.motion-reduced .brandCardOrbit {
-    animation: none;
-}
-
-.brandCard3D .brandLogoWrap {
-    position: relative;
-    z-index: 2;
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 22px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.07), transparent 70%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.5s ease, opacity 0.5s ease;
-}
-
-.brandCard3D .brandLogoWrap img {
-    position: relative;
+.brandCard3D .brandCardOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.55) 45%,
+        rgba(0, 0, 0, 0.15) 75%,
+        transparent 100%
+    );
     z-index: 1;
-    width: 88px;
-    height: 88px;
-    object-fit: contain;
+    transition: background 0.5s ease;
 }
 
-.brandCard3D h3 {
-    position: relative;
+.brandCard3D:hover .brandCardOverlay {
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.98) 0%,
+        rgba(0, 0, 0, 0.7) 50%,
+        rgba(10, 0, 0, 0.35) 80%,
+        transparent 100%
+    );
+}
+
+/* Red corner accent */
+.brandCard3D::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 3px;
+    background: red;
     z-index: 2;
-    letter-spacing: 2px;
-    font-size: 20px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.brandCard3D .brandModelsOverlay {
+.brandCard3D:hover::after {
+    transform: scaleX(1);
+}
+
+.brandCard3D .brandCardContent {
+    position: absolute;
+    bottom: 28px;
+    left: 26px;
+    right: 26px;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brandCard3D:hover .brandCardContent {
+    transform: translateY(-10px);
+}
+
+.brandCardContent h3 {
+    font-size: 21px;
+    letter-spacing: 4px;
+    color: #fff;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.brandCardLine {
+    width: 32px;
+    height: 2px;
+    background: red;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brandCard3D:hover .brandCardLine {
+    width: 64px;
+}
+
+/* Model links panel — slides up on hover */
+.brandCard3D > .brandModelsOverlay {
     position: absolute;
     z-index: 3;
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 30px 24px;
-    background: linear-gradient(to top, rgba(10, 0, 0, 0.96), rgba(10, 0, 0, 0.8) 65%, transparent);
+    padding: 70px 22px 22px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.9) 60%, transparent);
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
+    gap: 8px;
+    justify-content: flex-start;
     align-content: flex-end;
 }
 
 @media (hover: hover) {
     .brandModelsOverlay {
         transform: translateY(100%);
-        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .brandCard3D:hover .brandModelsOverlay {
         transform: translateY(0);
     }
-
-    .brandCard3D:hover .brandLogoWrap {
-        transform: translateY(-14px) scale(0.9);
-        opacity: 0.4;
-    }
 }
 
 @media (hover: none) {
     .brandCard3D {
-        min-height: auto;
-        padding-bottom: 30px;
+        height: auto;
+        min-height: 280px;
     }
 
-    .brandModelsOverlay {
+    .brandCard3D .brandCardContent {
+        position: static;
+        padding: 20px 22px 12px;
+        transform: none !important;
+    }
+
+    .brandCard3D > .brandModelsOverlay {
         position: static;
         background: none;
-        padding: 24px 0 0;
+        padding: 12px 22px 22px;
     }
 }
 
 .brandModelsOverlay a {
-    padding: 8px 18px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 30px;
-    color: #eee;
+    color: #ddd;
     text-decoration: none;
-    font-size: 13.5px;
-    transition: 0.3s;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
 }
 
 .brandModelsOverlay a:hover {
@@ -814,6 +850,47 @@ html.motion-enabled:not(.is-touch) .testimonialCard {
     gap: 12px;
     justify-content: center;
     padding: 0 8% 40px;
+}
+
+.galleryFilterSelect {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ddd;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.galleryFilterSelect:hover,
+.galleryFilterSelect:focus {
+    border-color: rgba(255, 30, 30, 0.5);
+    color: #fff;
+    outline: none;
+}
+
+.galleryBrandBanner {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 24px;
+}
+
+.galleryLoadMoreWrap {
+    display: flex;
+    justify-content: center;
+    padding: 10px 8% 60px;
+}
+
+.galleryFilterPills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
 }
 
 .filterPill {
@@ -1140,6 +1217,53 @@ html.motion-enabled:not(.is-touch) .lightbox {
 }
 
 /* ---------------------------------------------------------
+   Sitewide page-exit transition — js/motion/page-transition.js
+   --------------------------------------------------------- */
+.pageTransition {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.pageTransition.active {
+    visibility: visible;
+}
+
+.pageTransitionPanel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: radial-gradient(circle at 50vw 40vh, #1a0303 0%, #000 70%);
+    will-change: transform;
+}
+
+.pageTransitionPanelLeft {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+.pageTransitionPanelRight {
+    right: 0;
+    transform: translateX(100%);
+}
+
+.pageTransitionSeam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, transparent, #ff1414, #ff6a6a, #ff1414, transparent);
+    box-shadow: 0 0 16px 2px rgba(255, 20, 20, 0.7);
+    transform-origin: center;
+    opacity: 0;
+}
+
+/* ---------------------------------------------------------
    Navigation — glass-on-scroll + animated link indicator
    --------------------------------------------------------- */
 nav {
@@ -1203,4 +1327,112 @@ nav ul li a.active::after {
     nav ul li a::after {
         display: none;
     }
+}
+
+/*
+ * Live-content loading affordance. Sections fetching from the API keep
+ * showing their existing static markup (never blanked) while this class is
+ * present, just dimmed with a faint shimmer sweep so it's visible something
+ * is refreshing; removed the moment the fetch settles, success or failure.
+ */
+.dataLoading {
+    position: relative;
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.dataLoading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: dataLoadingShimmer 1.3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes dataLoadingShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+html.motion-reduced .dataLoading::after {
+    animation: none;
+}
+
+/* Inline contact-form feedback — replaces the old alert()-based flow. */
+.formMessage {
+    margin-top: 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.formMessage:empty {
+    display: none;
+}
+
+.formMessageSuccess {
+    color: #4caf50;
+}
+
+.formMessageError {
+    color: #ff5252;
+}
+
+/*
+ * Skeleton placeholders for list sections (services, packages, testimonials,
+ * blog, FAQ, brand grids, gallery, etc.) shown the instant a content loader
+ * starts fetching, replaced by real markup, an empty-state message, or an
+ * error+retry message once the fetch settles — never left showing stale
+ * static copy.
+ */
+.skeletonBlock {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    min-height: 220px;
+}
+
+.skeletonBlock::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.09) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: dataLoadingShimmer 1.3s ease-in-out infinite;
+}
+
+html.motion-reduced .skeletonBlock::after {
+    animation: none;
+}
+
+.skeletonBlockText {
+    min-height: 16px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.skeletonBlockText:last-child {
+    width: 70%;
+    margin-bottom: 0;
+}
+
+/* Error / empty section states — replace a section's skeleton or stale content once a fetch settles without usable data. */
+.sectionState {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.sectionStateError {
+    color: #ff8a8a;
+}
+
+.sectionRetryBtn {
+    margin-top: 14px;
 }

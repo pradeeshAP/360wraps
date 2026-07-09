@@ -35,15 +35,19 @@
 
         Object.keys(groups).forEach(function (key) {
             groups[key].forEach(function (el, i) {
+                if (el.dataset.revealBound) return;
+                el.dataset.revealBound = "1";
+                var isServiceCard = el.classList.contains("serviceCard3D");
                 ScrollTrigger.create({
                     trigger: el,
-                    start: "top 88%",
+                    start: isServiceCard ? "top 82%" : "top 88%",
                     once: true,
                     onEnter: function () {
                         var hasExplicitDelay = !!el.dataset.delay;
+                        var stagger = isServiceCard ? i * 150 : Math.min(i * 70, 350);
                         setTimeout(function () {
                             el.classList.add("visible");
-                        }, hasExplicitDelay ? 0 : Math.min(i * 70, 350));
+                        }, hasExplicitDelay ? 0 : stagger);
                     }
                 });
             });
@@ -60,7 +64,11 @@
             });
         }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
 
-        document.querySelectorAll(SELECTOR).forEach(function (el) { observer.observe(el); });
+        document.querySelectorAll(SELECTOR).forEach(function (el) {
+            if (el.dataset.revealBound) return;
+            el.dataset.revealBound = "1";
+            observer.observe(el);
+        });
     }
 
     function init() {
@@ -85,6 +93,8 @@
             document.querySelectorAll(SELECTOR).forEach(function (el) { el.classList.add("visible"); });
         }
     }
+
+    if (window.MOTION) window.MOTION.refreshReveal = init;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);

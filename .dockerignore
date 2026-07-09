@@ -1,0 +1,21 @@
+.git
+.gitignore
+.github
+.claude
+.DS_Store
+**/.DS_Store
+*.log
+
+# Legacy pre-CMS fixture data — confirmed unused by any current code path,
+# the CMS now reads everything from Postgres via Prisma.
+data
+
+# Secrets and local-only files
+backend/.env
+backend/.env.local
+backend/node_modules
+
+# Docs not needed at runtime
+PROJECT_HANDOFF.md
+DEPLOYMENT.md
+*.md

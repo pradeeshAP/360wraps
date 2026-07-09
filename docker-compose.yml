@@ -1,0 +1,28 @@
+# For local prod-like testing only — runs the exact image that ships to
+# Render. Supabase (Postgres) and Cloudinary stay external managed services
+# in every environment, so there's no db/storage service defined here.
+#
+# Usage:
+#   docker compose up --build
+#   curl http://localhost:5001/api/health
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 360-wraps-app:local
+    env_file:
+      - backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5001/api/health/live"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped

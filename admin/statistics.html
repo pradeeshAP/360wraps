@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistics Manager | 360 Wraps</title>
+    <title>Site Statistics | 360 Wraps</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
@@ -13,138 +13,22 @@
 
     <div class="container">
 
-         <aside class="sidebar">
+        <aside class="sidebar" id="sidebar"></aside>
 
-            <div class="logo">
-                360 WRAPS
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="dashboard.html">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Gallery
-                    </a>
-                </li>
-
-                <li>
-                    <a href="services.html">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="blogs.html">
-                        Blogs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="brands.html">
-                        Brands
-                    </a>
-                </li>
-
-                <li>
-                    <a href="packages.html">
-                        Packages
-                    </a>
-                </li>
-
-                <li>
-                    <a href="testimonials.html">
-                        Testimonials
-                    </a>
-                </li>
-
-                <li>
-                    <a href="faq.html">
-                        FAQ
-                    </a>
-                </li>
-
-                <li>
-                    <a href="leads.html">
-                        Leads
-                    </a>
-                </li>
-
-                <li>
-                    <a href="statistics.html">
-                        Statistics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="owner.html">
-                        Owner Profile
-                    </a>
-                </li>
-
-                <li>
-                    <a href="settings.html">
-                        Settings
-                    </a>
-                </li>
-
-                <li>
-                    <a href="analytics.html">
-                        Analytics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" onclick="logout()">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </aside>
         <main class="mainContent">
 
-            <h1>Statistics</h1>
+            <h1>Site Statistics</h1>
 
-            <div class="uploadSection">
-
-                <div class="formGroup">
-                    <label for="vehiclesWrapped">Vehicles Wrapped</label>
-                    <input id="vehiclesWrapped" type="number" value="1500">
-                </div>
-
-                <div class="formGroup">
-                    <label for="happyCustomers">Happy Customers</label>
-                    <input id="happyCustomers" type="number" value="1200">
-                </div>
-
-                <div class="formGroup">
-                    <label for="yearsExperience">Years Experience</label>
-                    <input id="yearsExperience" type="number" value="7">
-                </div>
-
-                <div class="formGroup">
-                    <label for="projectsCompleted">Projects Completed</label>
-                    <input id="projectsCompleted" type="number" value="2000">
-                </div>
-
-                <button class="saveBtn">
-                    Save Changes
-                </button>
-
-            </div>
+            <div id="statisticsRoot"></div>
 
         </main>
 
     </div>
 
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
     <script src="js/statistics.js"></script>
 
 </body>

@@ -16,267 +16,28 @@
 
     <div class="container">
 
-        <!-- Sidebar -->
-
-         <aside class="sidebar">
-
-            <div class="logo">
-                360 WRAPS
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="dashboard.html">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Gallery
-                    </a>
-                </li>
-
-                <li>
-                    <a href="services.html">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="blogs.html">
-                        Blogs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="brands.html">
-                        Brands
-                    </a>
-                </li>
-
-                <li>
-                    <a href="packages.html">
-                        Packages
-                    </a>
-                </li>
-
-                <li>
-                    <a href="testimonials.html">
-                        Testimonials
-                    </a>
-                </li>
-
-                <li>
-                    <a href="faq.html">
-                        FAQ
-                    </a>
-                </li>
-
-                <li>
-                    <a href="leads.html">
-                        Leads
-                    </a>
-                </li>
-
-                <li>
-                    <a href="statistics.html">
-                        Statistics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="owner.html">
-                        Owner Profile
-                    </a>
-                </li>
-
-                <li>
-                    <a href="settings.html">
-                        Settings
-                    </a>
-                </li>
-
-                <li>
-                    <a href="analytics.html">
-                        Analytics
-                    </a>
-                </li>
-<li>
-    <a href="../index.html">
-        Go to Website
-    </a>
-</li>
-                <li>
-                    <a href="#" onclick="logout()">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </aside>
-
-
-        <!-- Main Content -->
+        <aside class="sidebar" id="sidebar"></aside>
 
         <main class="mainContent">
 
             <h1>Services Manager</h1>
 
+            <h2>Service Categories</h2>
 
-            <div class="uploadSection">
+            <div id="serviceCategoryRoot"></div>
 
-                <div class="formGroup">
+            <h2>Services</h2>
 
-                    <label>Service Name</label>
-
-                    <input type="text" placeholder="Paint Protection Film">
-
-                </div>
-
-
-                <div class="formGroup">
-
-                    <label>Price</label>
-
-                    <input type="text" placeholder="₹ 85,000">
-
-                </div>
-
-
-                <div class="formGroup">
-
-                    <label>Description</label>
-
-                    <textarea placeholder="Enter service description"></textarea>
-
-                </div>
-
-
-                <div class="formGroup">
-
-                    <label for="serviceImage">Upload Image</label>
-
-                    <input type="file" id="serviceImage" name="serviceImage">
-
-                </div>
-
-
-                <button class="saveBtn">
-
-                    Add Service
-
-                </button>
-
-            </div>
-
-
-
-            <h2>Existing Services</h2>
-
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Service</th>
-                        <th>Price</th>
-                        <th>Action</th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    <tr>
-
-                        <td>Paint Protection Film</td>
-
-                        <td>₹85,000</td>
-
-                        <td>
-
-                            <button class="editBtn">
-
-                                Edit
-
-                            </button>
-
-                            <button class="deleteBtn">
-
-                                Delete
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <tr>
-
-                        <td>Vinyl Wrap</td>
-
-                        <td>₹65,000</td>
-
-                        <td>
-
-                            <button class="editBtn">
-
-                                Edit
-
-                            </button>
-
-                            <button class="deleteBtn">
-
-                                Delete
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <tr>
-
-                        <td>Graphics Wrap</td>
-
-                        <td>₹15,000</td>
-
-                        <td>
-
-                            <button class="editBtn">
-
-                                Edit
-
-                            </button>
-
-                            <button class="deleteBtn">
-
-                                Delete
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
+            <div id="serviceRoot"></div>
 
         </main>
 
     </div>
 
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
     <script src="js/services.js"></script>
 
 </body>

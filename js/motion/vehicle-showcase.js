@@ -8,6 +8,16 @@
     if (!hero) return;
 
     var reduced = window.MOTION && window.MOTION.reducedMotion;
+    var isSmall = window.MOTION && window.MOTION.isSmallScreen;
+    var isTouch = window.MOTION && window.MOTION.isTouch;
+
+    function initScene() {
+        if (reduced || isSmall || isTouch || !window.MOTION || !window.MOTION.createParticleLayer) return;
+        window.MOTION.createParticleLayer(hero, hero.querySelector(".heroContent"), [
+            { count: 90, spread: { x: 130, y: 85, z: 90 }, color: 0xff2b2b, size: 0.85, opacity: 0.45 },
+            { count: 55, spread: { x: 150, y: 95, z: 100 }, color: 0xffffff, size: 0.5, opacity: 0.28 }
+        ]);
+    }
 
     function initHeroZoom() {
         if (reduced || !window.gsap || !window.ScrollTrigger) return;
@@ -51,6 +61,7 @@
     function init() {
         initHeroEntrance();
         initHeroZoom();
+        initScene();
     }
 
     if (document.readyState === "loading") {

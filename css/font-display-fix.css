@@ -1,0 +1,24 @@
+/* Font Awesome's own CDN stylesheet (cdnjs) doesn't set font-display, so
+   text using its icon classes is invisible until the icon font finishes
+   loading (a real Lighthouse "font-display" flag, ~3s of avoidable FCP
+   delay). Can't edit a third-party CDN's CSS file, but redeclaring the
+   same @font-face (same family/weight/style, same font file) with
+   font-display: swap is a standard, safe override — CSS resolves
+   @font-face matches by "last declaration wins" for the same signature,
+   and this file is loaded after the Font Awesome <link> in every page's
+   <head>, so it wins. Nothing else about Font Awesome's CSS is touched. */
+@font-face {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Font Awesome 6 Brands";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2") format("woff2");
+}

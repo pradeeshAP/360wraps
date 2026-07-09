@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Manager | 360 Wraps</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="mainContent">
+
+            <h1>SEO Manager</h1>
+
+            <h2>Sitewide Defaults</h2>
+            <p class="seoSectionHint">Used whenever a page below leaves a field blank.</p>
+            <div id="seoSettingsRoot"></div>
+
+            <h2>Pages</h2>
+            <p class="seoSectionHint">Meta title, description, canonical URL, robots, Open Graph/Twitter previews and Schema.org JSON-LD — edited per page, server-rendered into that page's &lt;head&gt; on every request.</p>
+            <div id="seoPagesRoot" class="cardGrid"></div>
+
+            <h2>Sitemap &amp; Robots</h2>
+            <p class="seoSectionHint">Auto-generated from the pages above — nothing to regenerate, always current.</p>
+            <div class="seoLinksRow">
+                <a href="/sitemap.xml" target="_blank" rel="noopener" class="cms-btn cms-btn-ghost">View sitemap.xml</a>
+                <a href="/robots.txt" target="_blank" rel="noopener" class="cms-btn cms-btn-ghost">View robots.txt</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
+    <script src="js/seo.js"></script>
+
+</body>
+
+</html>

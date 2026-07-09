@@ -11,8 +11,10 @@
 
     function initSpeedLayers() {
         document.querySelectorAll("[data-speed]").forEach(function (el) {
+            if (el.dataset.parallaxBound) return;
             var speed = parseFloat(el.dataset.speed);
             if (!speed) return;
+            el.dataset.parallaxBound = "1";
             gsap.to(el, {
                 yPercent: speed * 18,
                 ease: "none",
@@ -28,6 +30,8 @@
 
     function initFloats() {
         document.querySelectorAll("[data-float]").forEach(function (el, i) {
+            if (el.dataset.floatBound) return;
+            el.dataset.floatBound = "1";
             gsap.to(el, {
                 y: 14,
                 duration: 2.6 + (i % 3) * 0.4,
@@ -43,6 +47,8 @@
         initSpeedLayers();
         initFloats();
     }
+
+    if (window.MOTION) window.MOTION.refreshParallax = init;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);

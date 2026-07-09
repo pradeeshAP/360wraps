@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Owner Profile | 360 Wraps</title>
+    <title>Founder | 360 Wraps</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
@@ -13,152 +13,25 @@
 
     <div class="container">
 
-         <aside class="sidebar">
+        <aside class="sidebar" id="sidebar"></aside>
 
-            <div class="logo">
-                360 WRAPS
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="dashboard.html">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Gallery
-                    </a>
-                </li>
-
-                <li>
-                    <a href="services.html">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="blogs.html">
-                        Blogs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="brands.html">
-                        Brands
-                    </a>
-                </li>
-
-                <li>
-                    <a href="packages.html">
-                        Packages
-                    </a>
-                </li>
-
-                <li>
-                    <a href="testimonials.html">
-                        Testimonials
-                    </a>
-                </li>
-
-                <li>
-                    <a href="faq.html">
-                        FAQ
-                    </a>
-                </li>
-
-                <li>
-                    <a href="leads.html">
-                        Leads
-                    </a>
-                </li>
-
-                <li>
-                    <a href="statistics.html">
-                        Statistics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="owner.html">
-                        Owner Profile
-                    </a>
-                </li>
-
-                <li>
-                    <a href="settings.html">
-                        Settings
-                    </a>
-                </li>
-
-                <li>
-                    <a href="analytics.html">
-                        Analytics
-                    </a>
-                </li>
-<li>
-    <a href="../index.html">
-        Go to Website
-    </a>
-</li>
-                <li>
-                    <a href="#" onclick="logout()">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </aside>
         <main class="mainContent">
 
-            <h1>Owner Profile</h1>
+            <h1>Founder</h1>
 
-            <div class="uploadSection">
+            <div id="founderRoot"></div>
 
-                <div class="formGroup">
-                    <label for="ownerName">Owner Name</label>
-                    <input id="ownerName" name="ownerName" type="text" placeholder="Enter owner name">
-                </div>
-
-                <div class="formGroup">
-                    <label for="designation">Designation</label>
-                    <input id="designation" name="designation" type="text" placeholder="Enter designation">
-                </div>
-
-                <div class="formGroup">
-                    <label for="experience">Experience</label>
-                    <input id="experience" name="experience" type="text" placeholder="e.g. 10 years">
-                </div>
-
-                <div class="formGroup">
-                    <label for="mission">Mission</label>
-                    <textarea id="mission" name="mission" placeholder="Describe the mission"></textarea>
-                </div>
-
-                <div class="formGroup">
-                    <label for="journey">Journey</label>
-                    <textarea id="journey" name="journey" placeholder="Describe the journey"></textarea>
-                </div>
-
-                <div class="formGroup">
-                    <label for="ownerImage">Owner Image</label>
-                    <input id="ownerImage" name="ownerImage" type="file" aria-label="Owner Image">
-                </div>
-
-                <button class="saveBtn">
-                    Save Profile
-                </button>
-
-            </div>
+            <h2>Founder Features</h2>
+            <div id="founderFeaturesRoot"></div>
 
         </main>
 
     </div>
 
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
     <script src="js/owner.js"></script>
 
 </body>

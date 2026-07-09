@@ -1,0 +1,903 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+//
+// Conventions used throughout this schema:
+// - Primary keys are native Postgres UUIDs (`@default(uuid()) @db.Uuid`).
+// - Every model has `createdAt` / `updatedAt`.
+// - Admin-managed content models support soft delete via nullable `deletedAt`
+//   (never hard-deleted by the API; `@@index([deletedAt])` keeps "active rows"
+//   queries — `WHERE deletedAt IS NULL` — fast).
+// - Singleton config models (ContactInfo, SocialMedia, WebsiteSettings) are
+//   hard-delete-only and have no soft delete, since there is no "trash" use
+//   case for site configuration.
+// - Field-level validation (string length, email format, rating 1-5, etc.) is
+//   enforced in the application/service layer with Zod — Prisma's schema
+//   language has no native CHECK-constraint or regex syntax.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum VehicleType {
+  BIKE
+  CAR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  LOST
+  CLOSED
+}
+
+// NOTE/EMAIL/CALL are admin-logged manually; STATUS_CHANGE/ASSIGNMENT are
+// written automatically by the Lead update handler so the timeline captures
+// pipeline movement, not just what an admin typed.
+enum LeadActivityType {
+  NOTE
+  EMAIL
+  CALL
+  STATUS_CHANGE
+  ASSIGNMENT
+}
+
+enum EnquiryStatus {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum SocialPlatform {
+  INSTAGRAM
+  FACEBOOK
+  YOUTUBE
+  TWITTER
+  LINKEDIN
+  TIKTOK
+  WHATSAPP
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  RESTORE
+  BULK_DELETE
+  LOGIN_SUCCESS
+  LOGIN_FAILED
+  LOGOUT
+  PASSWORD_RESET_REQUESTED
+  PASSWORD_RESET_COMPLETED
+  PASSWORD_CHANGED
+}
+
+// ============================================
+// AUTHENTICATION
+// ============================================
+
+// Dashboard login (admin/login.html) — replaces the hardcoded client-side check.
+model Admin {
+  id          String    @id @default(uuid()) @db.Uuid
+  email       String    @unique
+  password    String
+  name        String
+  role        AdminRole @default(ADMIN)
+  isActive    Boolean   @default(true)
+  lastLoginAt DateTime?
+
+  // Login-attempt rate limiting at the account level (in addition to the
+  // IP-based limiter on the route) — locks the account after repeated
+  // failures regardless of which IP they come from.
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+
+  // Password reset — `passwordResetToken` stores a SHA-256 hash of the token
+  // that was emailed/returned to the admin, never the raw token, mirroring
+  // how `password` itself is never stored in plaintext.
+  passwordResetToken   String?
+  passwordResetExpires DateTime?
+  passwordChangedAt    DateTime?
+
+  refreshTokens  RefreshToken[]
+  assignedLeads  Lead[]         @relation("LeadAssignee")
+  leadActivities LeadActivity[]
+  auditLogs      AuditLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([passwordResetToken])
+}
+
+// Immutable trail of every admin-triggered mutation and auth event — there
+// was previously no record of "who did what, when" beyond the generic
+// morgan HTTP access log (method/path/status, no actor or business
+// context). Written automatically by crudFactory.js for every CRUD
+// resource's create/update/remove/restore/bulkDelete, and by
+// auth.service.js for login/logout/password events. `adminEmail` is a
+// snapshot taken at write time — `adminId`'s FK is onDelete: SetNull, so
+// the email survives even if that Admin account is later deleted, which is
+// the whole point of an audit trail (it must outlive the actor).
+model AuditLog {
+  id         String      @id @default(uuid()) @db.Uuid
+  action     AuditAction
+  resource   String
+  resourceId String?     @db.Uuid
+  summary    String?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+
+  adminId    String? @db.Uuid
+  admin      Admin?  @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  adminEmail String?
+
+  createdAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([action])
+  @@index([resource])
+  @@index([createdAt])
+}
+
+// One row per issued refresh token, enabling real session management
+// (list/revoke individual sessions, revoke-all-on-password-reset) that a
+// purely stateless JWT can't provide. The raw token only ever lives in the
+// admin's httpOnly cookie; only its SHA-256 hash is stored here.
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique
+  userAgent String?
+  ip        String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  adminId String @db.Uuid
+  admin   Admin  @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+// ============================================
+// WEBSITE — HOME / HERO
+// ============================================
+
+// index.html .hero-slide rotation
+model HeroSlide {
+  id        String        @id @default(uuid()) @db.Uuid
+  title     String
+  subtitle  String?
+  image     String
+  ctaText   String?
+  ctaLink   String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// Hero image override per page (bikes.html / cars.html / about.html)
+model PageHero {
+  id        String   @id @default(uuid()) @db.Uuid
+  page      String   @unique
+  image     String?
+  updatedAt DateTime @updatedAt
+}
+
+// data/owner.json — About page founder profile, managed via admin/owner.html
+model Founder {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  title     String
+  bio       String
+  image     String
+  facebook  String?
+  youtube   String?
+  linkedin  String?
+  instagram String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// ============================================
+// SERVICES
+// ============================================
+
+model ServiceCategory {
+  id          String        @id @default(uuid()) @db.Uuid
+  name        String
+  slug        String        @unique
+  description String?
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  services Service[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// data/services.json
+model Service {
+  id          String        @id @default(uuid()) @db.Uuid
+  slug        String        @unique
+  name        String
+  image       String
+  description String
+  price       Int?
+  currency    String        @default("INR")
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  categoryId String?          @db.Uuid
+  category   ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  enquiries    Enquiry[]
+  appointments Appointment[]
+
+  @@index([categoryId])
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// data/packages.json
+model Package {
+  id        String        @id @default(uuid()) @db.Uuid
+  slug      String        @unique
+  name      String
+  price     Int
+  currency  String        @default("INR")
+  popular   Boolean       @default(false)
+  features  String[]
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+// ============================================
+// GALLERY
+// ============================================
+
+model GalleryCategory {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String        @unique
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  galleries Gallery[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// Per-model project photos shown on gallery.html.
+model Gallery {
+  id          String        @id @default(uuid()) @db.Uuid
+  title       String
+  description String?
+  afterImage  String
+  beforeImage String?
+  type        VehicleType
+  isFeatured  Boolean       @default(false)
+  status      PublishStatus @default(PUBLISHED)
+  order       Int           @default(0)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  categoryId String?          @db.Uuid
+  category   GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  bikeBrandId String?    @db.Uuid
+  bikeBrand   BikeBrand? @relation(fields: [bikeBrandId], references: [id], onDelete: SetNull)
+  bikeModelId String?    @db.Uuid
+  bikeModel   BikeModel? @relation(fields: [bikeModelId], references: [id], onDelete: SetNull)
+
+  carBrandId String?   @db.Uuid
+  carBrand   CarBrand? @relation(fields: [carBrandId], references: [id], onDelete: SetNull)
+  carModelId String?   @db.Uuid
+  carModel   CarModel? @relation(fields: [carModelId], references: [id], onDelete: SetNull)
+
+  @@index([categoryId])
+  @@index([type, status])
+  @@index([isFeatured])
+  @@index([deletedAt])
+  @@index([bikeBrandId])
+  @@index([bikeModelId])
+  @@index([carBrandId])
+  @@index([carModelId])
+}
+
+// ============================================
+// VEHICLE BRANDS — BIKES
+// ============================================
+
+// data/brands.json -> bikeBrands
+model BikeBrand {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String        @unique
+  logo      String
+  banner    String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  models        BikeModel[]
+  galleryImages Gallery[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model BikeModel {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String
+  image     String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  bikeBrandId String    @db.Uuid
+  bikeBrand   BikeBrand @relation(fields: [bikeBrandId], references: [id], onDelete: Cascade)
+
+  galleryImages Gallery[]
+
+  @@unique([bikeBrandId, slug])
+  @@index([bikeBrandId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+// ============================================
+// VEHICLE BRANDS — CARS
+// ============================================
+
+// data/brands.json -> carBrands
+model CarBrand {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String        @unique
+  logo      String
+  banner    String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  models        CarModel[]
+  galleryImages Gallery[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model CarModel {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String
+  image     String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  carBrandId String   @db.Uuid
+  carBrand   CarBrand @relation(fields: [carBrandId], references: [id], onDelete: Cascade)
+
+  galleryImages Gallery[]
+
+  @@unique([carBrandId, slug])
+  @@index([carBrandId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+// ============================================
+// TESTIMONIALS
+// ============================================
+
+// data/testimonals.json — rating is validated 1-5 in the service layer.
+model Testimonial {
+  id         String        @id @default(uuid()) @db.Uuid
+  name       String
+  role       String
+  text       String
+  rating     Int
+  image      String?
+  isFeatured Boolean       @default(false)
+  status     PublishStatus @default(PUBLISHED)
+  order      Int           @default(0)
+  deletedAt  DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([isFeatured])
+  @@index([deletedAt])
+}
+
+// ============================================
+// BLOG
+// ============================================
+
+model BlogCategory {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String        @unique
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  blogs Blog[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// data/blogs.json
+model Blog {
+  id          String        @id @default(uuid()) @db.Uuid
+  slug        String        @unique
+  title       String
+  excerpt     String?
+  content     String?
+  readTime    String
+  image       String
+  isFeatured  Boolean       @default(false)
+  status      PublishStatus @default(PUBLISHED)
+  publishedAt DateTime?
+  order       Int           @default(0)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  categoryId String?       @db.Uuid
+  category   BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([categoryId])
+  @@index([isFeatured])
+  @@index([status, publishedAt])
+  @@index([deletedAt])
+}
+
+// ============================================
+// FAQ
+// ============================================
+
+// data/faq.json
+model FAQ {
+  id        String        @id @default(uuid()) @db.Uuid
+  question  String
+  answer    String
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// index.html .founderFeatures (3 "feature" cards next to the founder story) — admin/owner.html
+model FounderFeature {
+  id          String        @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// about.html .valuesGrid ("Our Values" cards) — admin/about.html
+model AboutValue {
+  id          String        @id @default(uuid()) @db.Uuid
+  icon        String
+  title       String
+  description String
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// about.html .timeline ("Our Journey" milestones) — admin/about.html
+model TimelineItem {
+  id          String        @id @default(uuid()) @db.Uuid
+  year        String
+  title       String
+  description String
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// index.html .whyRight ("Why Choose Us" numbered cards) — admin/home-extras.html
+model WhyChooseItem {
+  id          String        @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  order       Int           @default(0)
+  status      PublishStatus @default(PUBLISHED)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// index.html .partnerSection marquee logos — admin/home-extras.html. `category`
+// is a free-text grouping label (e.g. "PPF", "Wraps") rather than an enum, so
+// admins can introduce a new marquee group without a code change; the
+// frontend renders one track per distinct category, in first-seen order.
+model PartnerLogo {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  logo      String
+  category  String
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+// ============================================
+// SITE CONFIGURATION (singletons — no soft delete)
+// ============================================
+
+// data/settings.json (phone/whatsapp/email/address/workingHours slice) — admin/settings.html
+model ContactInfo {
+  id           String   @id @default(uuid()) @db.Uuid
+  phone        String
+  whatsapp     String
+  email        String
+  address      String
+  workingHours String
+  mapEmbed     String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// data/settings.json (instagram/facebook/youtube slice) — admin/settings.html
+model SocialMedia {
+  id        String         @id @default(uuid()) @db.Uuid
+  platform  SocialPlatform
+  url       String
+  icon      String?
+  order     Int            @default(0)
+  status    PublishStatus  @default(PUBLISHED)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([platform])
+  @@index([status, order])
+}
+
+// data/settings.json (siteName/tagline slice) — admin/settings.html
+model WebsiteSettings {
+  id              String   @id @default(uuid()) @db.Uuid
+  siteName        String
+  tagline         String
+  logo            String?
+  favicon         String?
+  maintenanceMode Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// admin/seo.html — sitewide SEO fallback layer: anything a SeoPage row
+// leaves blank falls back to these values (see resolveSeoForPage() in
+// backend/src/utils/seo.js). `siteUrl` is the base used to build absolute
+// canonical/OG URLs and the sitemap; `organizationSchema` is a JSON-LD
+// object rendered on every page in addition to that page's own structuredData.
+model SeoSettings {
+  id                 String   @id @default(uuid()) @db.Uuid
+  siteUrl            String?
+  metaTitle          String?
+  metaDescription    String?
+  metaKeywords       String?
+  ogTitle            String?
+  ogDescription      String?
+  ogImage            String?
+  twitterCard        String?
+  canonicalUrl       String?
+  robotsTxt          String?
+  organizationSchema Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+// admin/seo.html — one row per static frontend page, server-rendered into
+// that page's <head> on every request (see backend/src/utils/seo.js and the
+// page routes in app.js). The set of pages is fixed by the codebase itself
+// (no admin create/delete) — only `metaTitle`...`structuredData` are
+// editable; any null field falls back to SeoSettings, then to the
+// page's own hardcoded last-resort default.
+model SeoPage {
+  id                String   @id @default(uuid()) @db.Uuid
+  slug              String   @unique // "home" | "about" | "bikes" | "cars" | "gallery" | "contact"
+  path              String   @unique // "/" | "/about.html" | ...
+  metaTitle         String?
+  metaDescription   String?
+  metaKeywords      String?
+  canonicalUrl      String?
+  robotsDirective   String?  @default("index, follow")
+  ogTitle           String?
+  ogDescription     String?
+  ogImage           String?
+  ogType            String?  @default("website")
+  twitterCard       String?  @default("summary_large_image")
+  structuredData    Json?
+  includeInSitemap  Boolean  @default(true)
+  sitemapPriority   Float    @default(0.5)
+  sitemapChangeFreq String   @default("weekly")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// about.html — mission/vision content block, separate from the Founder bio
+model AboutContent {
+  id           String   @id @default(uuid()) @db.Uuid
+  heading      String?
+  subheading   String?
+  missionTitle String?
+  missionText  String?
+  visionTitle  String?
+  visionText   String?
+  image        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// data/stastics.json — single row, managed via admin/statistics.html
+model SiteStatistic {
+  id                String   @id @default(uuid()) @db.Uuid
+  vehiclesProtected Int
+  yearsExperience   Int
+  happyClients      Int
+  projectsCompleted Int
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// ============================================
+// LEADS / ENQUIRIES / APPOINTMENTS / OFFERS
+// ============================================
+
+// CRM hub record — every contact-form submission, enquiry, and appointment
+// booking rolls up into a Lead (matched/created by email in the respective
+// controllers' `create` handlers), so this is the single place an admin
+// tracks a prospect end-to-end regardless of which form they came through.
+model Lead {
+  id              String       @id @default(uuid()) @db.Uuid
+  name            String
+  email           String
+  phone           String
+  message         String
+  vehicleType     VehicleType?
+  serviceInterest String?
+  source          String?
+  status          LeadStatus   @default(NEW)
+  deletedAt       DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  assignedToId String? @db.Uuid
+  assignedTo   Admin?  @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  enquiries    Enquiry[]
+  appointments Appointment[]
+  activities   LeadActivity[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([deletedAt])
+  @@index([assignedToId])
+  @@index([email])
+}
+
+// Service-specific enquiries (e.g. "Get a quote" on a single service card).
+// Always linked to a Lead on creation — see enquiry.controller.js.
+model Enquiry {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  phone     String
+  subject   String?
+  message   String
+  status    EnquiryStatus @default(PENDING)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  serviceId String?  @db.Uuid
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  leadId String? @db.Uuid
+  lead   Lead?   @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@index([serviceId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([leadId])
+}
+
+// Booking requests for an in-person consultation/installation slot. Always
+// linked to a Lead on creation — see appointment.controller.js.
+model Appointment {
+  id            String            @id @default(uuid()) @db.Uuid
+  name          String
+  email         String
+  phone         String
+  vehicleType   VehicleType?
+  preferredDate DateTime
+  preferredTime String?
+  notes         String?
+  status        AppointmentStatus @default(PENDING)
+  deletedAt     DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  serviceId String?  @db.Uuid
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  leadId String? @db.Uuid
+  lead   Lead?   @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@index([serviceId])
+  @@index([status, preferredDate])
+  @@index([deletedAt])
+  @@index([leadId])
+}
+
+// A single timeline entry on a Lead: a manually logged note/email/call, or
+// a system-generated record of a status or assignment change. Powers the
+// per-lead activity timeline and the CRM-wide "recent activity" feed.
+model LeadActivity {
+  id       String           @id @default(uuid()) @db.Uuid
+  leadId   String           @db.Uuid
+  lead     Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type     LeadActivityType
+  content  String
+  metadata Json?
+
+  createdById String?  @db.Uuid
+  createdBy   Admin?   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  @@index([leadId, createdAt])
+  @@index([type])
+  @@index([createdAt])
+  @@index([createdById])
+}
+
+// Promotional discounts/coupons surfaced on the site
+model Offer {
+  id              String        @id @default(uuid()) @db.Uuid
+  title           String
+  description     String?
+  image           String?
+  code            String?       @unique
+  discountPercent Int?
+  discountAmount  Int?
+  validFrom       DateTime?
+  validTo         DateTime?
+  order           Int           @default(0)
+  status          PublishStatus @default(PUBLISHED)
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, validFrom, validTo])
+  @@index([deletedAt])
+}
+
+// ============================================
+// TEAM
+// ============================================
+
+// Staff/technician profiles (distinct from Founder)
+model TeamMember {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String
+  role      String
+  bio       String?
+  image     String?
+  facebook  String?
+  instagram String?
+  linkedin  String?
+  order     Int           @default(0)
+  status    PublishStatus @default(PUBLISHED)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}

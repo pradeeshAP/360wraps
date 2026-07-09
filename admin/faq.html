@@ -13,172 +13,22 @@
 
     <div class="container">
 
-         <aside class="sidebar">
-
-            <div class="logo">
-                360 WRAPS
-            </div>
-
-            <ul>
-
-                <li>
-                    <a href="dashboard.html">
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="gallery.html">
-                        Gallery
-                    </a>
-                </li>
-
-                <li>
-                    <a href="services.html">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="blogs.html">
-                        Blogs
-                    </a>
-                </li>
-
-                <li>
-                    <a href="brands.html">
-                        Brands
-                    </a>
-                </li>
-
-                <li>
-                    <a href="packages.html">
-                        Packages
-                    </a>
-                </li>
-
-                <li>
-                    <a href="testimonials.html">
-                        Testimonials
-                    </a>
-                </li>
-
-                <li>
-                    <a href="faq.html">
-                        FAQ
-                    </a>
-                </li>
-
-                <li>
-                    <a href="leads.html">
-                        Leads
-                    </a>
-                </li>
-
-                <li>
-                    <a href="statistics.html">
-                        Statistics
-                    </a>
-                </li>
-
-                <li>
-                    <a href="owner.html">
-                        Owner Profile
-                    </a>
-                </li>
-
-                <li>
-                    <a href="settings.html">
-                        Settings
-                    </a>
-                </li>
-
-                <li>
-                    <a href="analytics.html">
-                        Analytics
-                    </a>
-                </li>
-<li>
-    <a href="../index.html">
-        Go to Website
-    </a>
-</li>
-                <li>
-                    <a href="#" onclick="logout()">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-
-        </aside>
-
+        <aside class="sidebar" id="sidebar"></aside>
 
         <main class="mainContent">
 
             <h1>FAQ Manager</h1>
 
-            <div class="uploadSection">
-
-                <div class="formGroup">
-                    <label>Question</label>
-                    <input type="text" placeholder="How long does PPF last?">
-                </div>
-
-                <div class="formGroup">
-                    <label>Answer</label>
-                    <textarea placeholder="Enter answer"></textarea>
-                </div>
-
-                <button class="saveBtn">
-                    Add FAQ
-                </button>
-
-            </div>
-
-
-            <h2>Existing FAQs</h2>
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Question</th>
-                        <th>Action</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td>How long does PPF last?</td>
-
-                        <td>
-
-                            <button class="editBtn">
-                                Edit
-                            </button>
-
-                            <button class="deleteBtn">
-                                Delete
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
+            <div id="faqRoot"></div>
 
         </main>
 
     </div>
 
+    <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/cms-engine.js"></script>
     <script src="js/faq.js"></script>
 
 </body>

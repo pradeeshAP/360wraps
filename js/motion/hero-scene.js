@@ -11,7 +11,11 @@
     var reduced = window.MOTION && window.MOTION.reducedMotion;
     var isSmall = window.MOTION && window.MOTION.isSmallScreen;
 
+    var headlineRevealed = false;
+
     function revealHeadline() {
+        if (headlineRevealed) return;
+        headlineRevealed = true;
         if (!window.gsap) return;
         var span = hero.querySelector(".heroOverlay span");
         var h1 = hero.querySelector(".heroOverlay h1");
@@ -89,88 +93,26 @@
     }
 
     function initScene() {
-        if (reduced || isSmall || typeof THREE === "undefined") return;
-
-        var canvas = document.createElement("canvas");
-        canvas.className = "heroScene";
-        canvas.setAttribute("aria-hidden", "true");
-        var overlayRef = hero.querySelector(".heroOverlay");
-        hero.insertBefore(canvas, overlayRef);
-
-        var width = hero.clientWidth;
-        var height = hero.clientHeight;
-
-        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height);
-
-        var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 1000);
-        camera.position.z = 60;
-
-        function makePoints(count, spread, color, size, opacity) {
-            var positions = new Float32Array(count * 3);
-            for (var i = 0; i < count; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * spread.x;
-                positions[i * 3 + 1] = (Math.random() - 0.5) * spread.y;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * spread.z;
-            }
-            var geometry = new THREE.BufferGeometry();
-            geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-            var material = new THREE.PointsMaterial({
-                color: color, size: size, transparent: true, opacity: opacity,
-                blending: THREE.AdditiveBlending, depthWrite: false
-            });
-            return new THREE.Points(geometry, material);
-        }
-
-        var redLayer = makePoints(110, { x: 140, y: 90, z: 100 }, 0xff2b2b, 0.9, 0.5);
-        var whiteLayer = makePoints(70, { x: 160, y: 100, z: 110 }, 0xffffff, 0.55, 0.32);
-        scene.add(redLayer, whiteLayer);
-
-        var mouseX = 0, mouseY = 0;
-        hero.addEventListener("mousemove", function (e) {
-            var rect = hero.getBoundingClientRect();
-            mouseX = (e.clientX - rect.left) / rect.width - 0.5;
-            mouseY = (e.clientY - rect.top) / rect.height - 0.5;
-        });
-
-        var clock = new THREE.Clock();
-        var visible = true;
-
-        function animate() {
-            requestAnimationFrame(animate);
-            if (!visible) return;
-            var t = clock.getElapsedTime();
-            redLayer.rotation.y = t * 0.02 + mouseX * 0.25;
-            redLayer.rotation.x = mouseY * 0.15;
-            whiteLayer.rotation.y = -t * 0.015 + mouseX * 0.15;
-            camera.position.x += (mouseX * 6 - camera.position.x) * 0.04;
-            camera.position.y += (-mouseY * 4 - camera.position.y) * 0.04;
-            camera.lookAt(0, 0, 0);
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        new IntersectionObserver(function (entries) {
-            visible = entries[0].isIntersecting;
-        }, { threshold: 0 }).observe(hero);
-
-        window.addEventListener("resize", function () {
-            width = hero.clientWidth;
-            height = hero.clientHeight;
-            renderer.setSize(width, height);
-            camera.aspect = width / height;
-            camera.updateProjectionMatrix();
-        });
+        if (reduced || isSmall || !window.MOTION || !window.MOTION.createParticleLayer) return;
+        window.MOTION.createParticleLayer(hero, hero.querySelector(".heroOverlay"), [
+            { count: 110, spread: { x: 140, y: 90, z: 100 }, color: 0xff2b2b, size: 0.9, opacity: 0.5 },
+            { count: 70, spread: { x: 160, y: 100, z: 110 }, color: 0xffffff, size: 0.55, opacity: 0.32 }
+        ]);
     }
 
     function init() {
-        revealHeadline();
+        // Headline reveal is normally triggered explicitly by the home-page
+        // content loader (window.MOTION.revealHero) right after it injects
+        // live hero copy, so SplitType never splits placeholder text. This
+        // timeout is only a safety net in case that script is slow, errors,
+        // or isn't present at all — the headline must never stay hidden.
+        setTimeout(revealHeadline, 700);
         initMouseParallax();
         initScene();
         initScrollTransition();
     }
+
+    if (window.MOTION) window.MOTION.revealHero = revealHeadline;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);

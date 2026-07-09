@@ -4,21 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact 360 Wraps Nagercoil for PPF, vinyl wraps, ceramic coating and detailing. Get a free quote today.">
-    <title>Contact | 360 Wraps Nagercoil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="icon" href="/admin/assets/favicon.ico">
+    <!-- SEO_HEAD -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/motion.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/font-display-fix.css">
 </head>
 
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <div class="loader" aria-hidden="true">
         <span class="loaderPanel loaderPanelLeft" aria-hidden="true"></span>
         <span class="loaderPanel loaderPanelRight" aria-hidden="true"></span>
         <div class="loaderContent">
-            <h1>360 WRAPS</h1>
+            <p class="loaderLogo">360 WRAPS</p>
             <div class="loaderBar"><span></span></div>
             <span class="loaderTag">Loading Studio</span>
         </div>
@@ -38,6 +45,8 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
+
+    <main id="main">
 
     <section class="contactPage">
 
@@ -139,6 +148,8 @@
         </div>
     </section>
 
+    </main>
+
     <footer class="footer">
         <div class="footerTop">
             <div class="footerColumn">
@@ -192,6 +203,10 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="js/motion/core.js"></script>
+    <script src="js/motion/webgl-particles.js"></script>
+    <script src="js/motion/page-transition.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/content/shared.js"></script>
     <script src="js/motion/nav-motion.js"></script>
     <script src="js/motion/cursor.js"></script>
     <script src="js/motion/magnetic.js"></script>
@@ -203,6 +218,7 @@
     <script src="js/navbar.js"></script>
     <script src="js/validation.js"></script>
     <script src="js/motion/contact-motion.js"></script>
+    <script src="js/content/contact.js"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
         const pkg = params.get("package");

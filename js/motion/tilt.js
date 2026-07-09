@@ -8,6 +8,9 @@
     if (window.MOTION && (window.MOTION.reducedMotion || window.MOTION.isTouch)) return;
 
     function attach(el) {
+        if (el.dataset.tiltAttached) return;
+        el.dataset.tiltAttached = "1";
+
         var max = parseFloat(el.dataset.tiltMax) || 8;
         el.style.transformStyle = "preserve-3d";
 
@@ -33,6 +36,8 @@
     function init() {
         document.querySelectorAll("[data-tilt]").forEach(attach);
     }
+
+    if (window.MOTION) window.MOTION.refreshTilt = init;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);

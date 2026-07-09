@@ -4,22 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Premium car wraps, PPF and ceramic coating for BMW, Porsche, Toyota and more at 360 Wraps Nagercoil.">
-    <title>Car Collections | 360 Wraps Nagercoil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="icon" href="/admin/assets/favicon.ico">
+    <!-- SEO_HEAD -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/motion.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/font-display-fix.css">
 </head>
 
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <div class="loader" aria-hidden="true">
         <span class="loaderPanel loaderPanelLeft" aria-hidden="true"></span>
         <span class="loaderPanel loaderPanelRight" aria-hidden="true"></span>
         <div class="loaderContent">
-            <h1>360 WRAPS</h1>
+            <p class="loaderLogo">360 WRAPS</p>
             <div class="loaderBar"><span></span></div>
             <span class="loaderTag">Loading Car Collections</span>
         </div>
@@ -40,6 +46,8 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
+
+    <main id="main">
 
     <section class="carHero">
         <div class="heroContent">
@@ -196,29 +204,11 @@
         </div>
     </section>
 
-    <section class="partnerSection">
-        <div class="sectionHeading">
-            <span>TRUSTED PARTNERS</span>
-            <h2>Premium Materials We Use</h2>
-        </div>
-        <div class="marquee">
-            <div class="marqueeTrack">
-                <img src="images/logos/xpel.png" alt="XPEL" loading="lazy" decoding="async">
-                <img src="images/logos/3m.png" alt="3M" loading="lazy" decoding="async">
-                <img src="images/logos/avery.png" alt="Avery Dennison" loading="lazy" decoding="async">
-                <img src="images/logos/ceramicpro.png" alt="Ceramic Pro" loading="lazy" decoding="async">
-                <img src="images/logos/xpel.png" alt="XPEL" loading="lazy" decoding="async">
-                <img src="images/logos/3m.png" alt="3M" loading="lazy" decoding="async">
-                <img src="images/logos/avery.png" alt="Avery Dennison" loading="lazy" decoding="async">
-                <img src="images/logos/ceramicpro.png" alt="Ceramic Pro" loading="lazy" decoding="async">
-            </div>
-        </div>
-    </section>
 
     <section class="whySection">
         <div class="whyLeft">
             <span>WHY 360 WRAPS</span>
-            <h1 data-count="1500" data-suffix="+">1500+</h1>
+            <p class="statNumber" data-count="1500" data-suffix="+">1500+</p>
             <h2>Cars Protected</h2>
             <p>From premium wraps to paint protection films and detailing, we deliver unmatched quality with attention
                 to every detail.</p>
@@ -255,6 +245,8 @@
         </div>
     </section>
 
+    </main>
+
     <footer class="footer">
         <div class="footerTop">
             <div class="footerColumn">
@@ -283,7 +275,7 @@
             <div class="footerColumn">
                 <h3>Connect</h3>
                 <div class="footerSocial">
-                    <a href="#" aria-label="https://www.instagram.com/360wraps_india/"><i
+                    <a href="#" aria-label="Instagram"><i
                             class="fab fa-instagram"></i></a>
                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://wa.me/919003423638" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -307,7 +299,12 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/motion/core.js"></script>
+    <script src="js/motion/webgl-particles.js"></script>
+    <script src="js/motion/page-transition.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/content/shared.js"></script>
     <script src="js/motion/nav-motion.js"></script>
     <script src="js/motion/cursor.js"></script>
     <script src="js/motion/magnetic.js"></script>
@@ -320,6 +317,7 @@
     <script src="js/navbar.js"></script>
     <script src="js/counter.js"></script>
     <script src="js/motion/vehicle-showcase.js"></script>
+    <script src="js/content/vehicles.js"></script>
 </body>
 
 </html>

@@ -788,7 +788,8 @@ footer {
 @media screen and (max-width:992px) {
     nav {
         padding: 15px 5%;
-        position: relative;
+        position: sticky;
+        top: 0;
     }
 
     .menu-toggle {

@@ -1,0 +1,898 @@
+/* =========================================================
+   360 WRAPS — Mobile & Tablet Responsive
+   Applied on top of style.css and motion.css.
+   Breakpoints: 1200px | 992px | 768px | 480px
+   ========================================================= */
+
+/* ─────────────────────────────────────────────────────────
+   NAVIGATION — keep sticky at all sizes
+   (style.css 992px rule accidentally sets position:relative)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 992px) {
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   HERO — home slider
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 75vh;
+    }
+
+    .heroOverlay {
+        padding: 16px 20px;
+        max-width: 100%;
+    }
+
+    .heroCta {
+        padding: 13px 28px;
+        font-size: 15px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BIKE / CAR HERO
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .bikeHero,
+    .carHero {
+        min-height: 60vh;
+        padding: 90px 5% 50px;
+        text-align: center;
+    }
+
+    .bikeHero .heroContent h1,
+    .carHero .heroContent h1 {
+        font-size: clamp(30px, 9vw, 46px);
+        margin: 14px 0;
+    }
+
+    .bikeHero .heroContent p,
+    .carHero .heroContent p {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .heroButtons {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .heroButtons a {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+        padding: 13px 24px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   INTRO SECTION (bikes / cars)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .introSection {
+        padding: 55px 5%;
+    }
+
+    .introSection h2 {
+        font-size: clamp(22px, 6vw, 32px);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION TITLES & HEADINGS — universal scale-down
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .sectionTitle h2,
+    .sectionHeading h2 {
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+    .sectionTitle {
+        margin-bottom: 40px;
+    }
+
+    .sectionHeading {
+        margin-bottom: 36px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SERVICE PANELS (index — expanding image panels)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .servicePanels {
+        padding: 40px 5%;
+    }
+
+    .overlay {
+        padding: 22px 18px;
+    }
+
+    .overlay h2 {
+        font-size: 20px;
+    }
+
+    .overlay p {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SERVICE SHOWCASE 3D grid
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .serviceShowcase {
+        padding: 55px 5%;
+    }
+
+    .serviceGrid3D {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .serviceGrid3D {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   PACKAGES
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .packageCard {
+        width: 100%;
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 768px) {
+    .packageSection {
+        padding: 55px 5%;
+    }
+
+    .packageCard {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 36px 24px;
+    }
+
+    .featured {
+        transform: none !important;
+    }
+
+    .packageCard .packagePrice {
+        font-size: 42px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   STATS SECTION (home — big number + 4-col grid)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .statsSection {
+        padding: 55px 5%;
+    }
+
+    .topStat {
+        gap: 24px;
+        margin-bottom: 50px;
+    }
+
+    .topStat .line {
+        display: none;
+    }
+
+    .mainStat h1 {
+        font-size: clamp(52px, 16vw, 88px);
+    }
+
+    .mainStat p {
+        font-size: 18px;
+        margin-top: 12px;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .statCard {
+        border-right: none;
+        border-bottom: 1px solid #222;
+        padding: 16px;
+    }
+
+    .statCard:nth-child(even) {
+        border-right: none;
+    }
+
+    .statCard:last-child,
+    .statCard:nth-last-child(2):nth-child(odd) {
+        border-bottom: none;
+    }
+
+    .statCard h2 {
+        font-size: 42px;
+        margin: 12px 0;
+    }
+
+    .statCard p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .statCard h2 {
+        font-size: 34px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BRAND SECTION — vehicle selection (bikes / cars)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 992px) {
+    .brandSection {
+        padding: 60px 5%;
+    }
+
+    .brandGrid {
+        padding: 0 0 50px;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brandSection {
+        padding: 50px 5%;
+    }
+
+    .brandGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        padding: 0 0 40px;
+    }
+
+    /* Restructure brand card as flex column: image → name → models */
+    .brandCard3D {
+        height: auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden;
+        border-radius: 16px;
+    }
+
+    /* Pull bg image into normal flow */
+    .brandCard3D .brandCardBg {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 90px !important;
+        object-fit: cover !important;
+        flex-shrink: 0;
+    }
+
+    .brandCard3D .brandCardContent {
+        position: relative !important;
+        z-index: 2;
+        padding: 12px 14px 6px !important;
+        transform: none !important;
+        opacity: 1 !important;
+        background: #111;
+    }
+
+    .brandCardContent h3 {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .brandCard3D > .brandModelsOverlay {
+        position: relative !important;
+        z-index: 3;
+        transform: none !important;
+        background: #0e0e0e !important;
+        padding: 6px 14px 14px !important;
+        transition: none !important;
+        opacity: 1 !important;
+    }
+
+    .brandModelsOverlay a {
+        font-size: 11px;
+        padding: 5px 11px;
+        margin: 2px 2px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brandGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   FEATURED PROJECTS (bikes / cars)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .featuredProjects {
+        padding: 50px 5% 60px;
+    }
+
+    .projectRow,
+    .projectRow.reverse {
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 48px;
+    }
+
+    .projectContent h2 {
+        font-size: 26px;
+        margin: 10px 0;
+    }
+
+    .projectContent p {
+        font-size: 14px;
+    }
+
+    .projectContent a {
+        margin-top: 14px;
+        font-size: 14px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   WHY SECTION
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .whySection {
+        padding: 55px 5%;
+        gap: 36px;
+    }
+
+    .whyLeft h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .whyLeft p {
+        font-size: 14px;
+    }
+
+    .whyItem {
+        gap: 18px;
+        padding-bottom: 22px;
+    }
+
+    .whyItem h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .whyItem p {
+        font-size: 14px;
+    }
+
+    .number,
+    .whyItem > span {
+        font-size: 28px;
+        min-width: 36px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   FOUNDER SECTION
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .founderSection {
+        padding: 55px 5%;
+        gap: 30px;
+    }
+
+    .founderLeft h2 {
+        font-size: 30px;
+        margin: 14px 0;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   TESTIMONIALS
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .testimonialSection {
+        padding: 55px 5%;
+    }
+
+    .testimonialContainer {
+        gap: 0;
+    }
+
+    .prevTestimonial,
+    .nextTestimonial {
+        display: none;
+    }
+
+    .testimonialCard {
+        padding: 26px 20px;
+        border-radius: 22px;
+    }
+
+    .testimonialCard p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 18px 0;
+    }
+
+    .stars {
+        font-size: 18px;
+    }
+
+    .clientInfo img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .testimonialViewport {
+        border-radius: 22px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   PARTNER / MARQUEE
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .partnerSection {
+        padding: 40px 0;
+    }
+
+    .marqueeTrack {
+        gap: 50px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BLOG SECTION
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .blogSection {
+        padding: 55px 5%;
+    }
+
+    .featuredBlog {
+        height: 280px;
+        border-radius: 24px;
+    }
+
+    .blogOverlay {
+        padding: 24px 20px;
+    }
+
+    .blogOverlay h2 {
+        font-size: 22px;
+        margin: 8px 0;
+    }
+
+    .smallBlog {
+        gap: 14px;
+        padding: 14px;
+        border-radius: 20px;
+    }
+
+    .smallBlog img {
+        width: 90px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 14px;
+        flex-shrink: 0;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   FAQ SECTION
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .faqSection {
+        padding: 55px 5%;
+        gap: 36px;
+    }
+
+    .faqLeft h2 {
+        font-size: 30px;
+        margin: 14px 0;
+    }
+
+    .faqQuestion {
+        gap: 14px;
+    }
+
+    .faqQuestion span {
+        font-size: 26px;
+    }
+
+    .faqQuestion h3 {
+        font-size: 15px;
+    }
+
+    .faqAnswer {
+        margin-left: 40px;
+        font-size: 14px;
+        margin-top: 16px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   CONTACT SECTION (inline on home page)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .contactSection {
+        padding: 55px 5%;
+        gap: 30px;
+    }
+
+    .contactLeft h2 {
+        font-size: 30px;
+        margin: 14px 0;
+    }
+
+    .contactRight iframe {
+        height: 320px;
+        border-radius: 20px;
+    }
+
+    .contactInfo {
+        margin-top: 36px;
+        gap: 20px;
+    }
+
+    .infoBox i {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   CONTACT PAGE (contact.html)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .contactPage {
+        padding: 80px 5% 50px;
+        grid-template-columns: 1fr !important;
+        gap: 36px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .contactFormSection {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .contactFormSection h1 {
+        font-size: clamp(26px, 7vw, 36px);
+        margin: 12px 0 16px;
+    }
+
+    .contactForm {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+
+    .contactForm input,
+    .contactForm select,
+    .contactForm textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+        min-width: 0 !important;
+    }
+
+    .contactSidebar {
+        padding: 26px 20px;
+        border-radius: 18px;
+    }
+
+    .contactSidebar h3 {
+        margin-bottom: 20px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   FOOTER
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .footer {
+        padding: 55px 5% 30px;
+    }
+
+    .footerColumn h2,
+    .footerColumn h3 {
+        margin-bottom: 18px;
+    }
+
+    .footerColumn p,
+    .footerColumn ul li {
+        font-size: 14px;
+    }
+
+    .footerBottom {
+        margin-top: 40px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   ABOUT PAGE
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .aboutHero {
+        min-height: 45vh;
+        padding: 80px 5% 50px;
+    }
+
+    .aboutHero h1 {
+        font-size: clamp(26px, 8vw, 42px);
+    }
+
+    .aboutIntro {
+        padding: 50px 5%;
+        gap: 28px;
+    }
+
+    .aboutIntro h2,
+    .aboutBlock h2 {
+        font-size: clamp(22px, 6vw, 32px);
+    }
+
+    .aboutIntro p,
+    .aboutBlock p {
+        font-size: 14px;
+    }
+
+    .aboutStats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding: 0 5% 50px;
+    }
+
+    .aboutValues {
+        padding: 50px 5%;
+    }
+
+    .valuesGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .valueCard {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .valueCard h3 {
+        font-size: 22px;
+    }
+
+    .valueCard p {
+        font-size: 13px;
+    }
+
+    .aboutTimeline {
+        padding: 50px 5%;
+    }
+
+    .timelineItem {
+        padding: 20px 20px;
+    }
+
+    .timelineItem h3 {
+        font-size: 16px;
+    }
+
+    .timelineItem p {
+        font-size: 14px;
+    }
+
+    .aboutTeam {
+        padding: 50px 5%;
+    }
+
+    .teamCard {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .teamCard img {
+        max-width: 180px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .teamCard p {
+        font-size: 14px;
+    }
+
+    .aboutCta {
+        padding: 50px 5%;
+    }
+
+    .aboutCta h2 {
+        font-size: clamp(22px, 6vw, 32px);
+    }
+
+    .aboutCta p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .aboutStats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   GALLERY PAGE
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .pageTitle {
+        padding: 36px 5% 16px;
+    }
+
+    .pageTitle h1 {
+        font-size: clamp(26px, 7vw, 38px);
+    }
+
+    .galleryFilters {
+        padding: 0 5% 24px;
+        gap: 8px;
+    }
+
+    .filterPill {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    .galleryFilterSelect {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    #galleryGrid {
+        width: 100%;
+        padding: 0 5%;
+    }
+
+    .galleryBrandBanner {
+        height: 150px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+    }
+
+    .galleryLoadMoreWrap {
+        padding: 10px 5% 40px;
+    }
+
+    .about {
+        padding: 50px 5% !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   GENERAL small-screen padding reductions
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .services {
+        padding: 50px 5%;
+    }
+
+    .gallery {
+        padding: 50px 5%;
+    }
+
+    .brandSection h2 {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   404 PAGE
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .notFoundSection {
+        padding: 120px 5% 70px;
+    }
+
+    .notFoundSection h1 {
+        font-size: clamp(56px, 14vw, 80px);
+    }
+
+    .notFoundSection p {
+        font-size: 14px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   FIXED BUTTONS — avoid overlap on small screens
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .whatsapp {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        left: 16px;
+        bottom: 68px;
+    }
+
+    .backButton {
+        width: 44px;
+        height: 44px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .adminButton {
+        width: 44px;
+        height: 44px;
+        bottom: 68px;
+        left: 16px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   VERY SMALL SCREENS (≤ 380px)
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 380px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .bikeHero .heroContent h1,
+    .carHero .heroContent h1 {
+        font-size: 28px;
+    }
+
+    .brandGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .statsGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .packageCard {
+        padding: 28px 16px;
+    }
+
+    .packageCard .packagePrice {
+        font-size: 36px;
+    }
+
+    .testimonialCard {
+        padding: 20px 16px;
+    }
+
+    .teamCard {
+        padding: 20px 16px;
+    }
+}

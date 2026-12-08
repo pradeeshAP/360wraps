@@ -1,3 +1,11 @@
 .DS_Store
 *.log
 node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local editor/assistant settings
+.claude/settings.local.json
